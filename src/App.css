@@ -74,6 +74,9 @@ button, input { font: inherit; color: inherit; }
 .spin-btn:hover:not(:disabled) { background: var(--chili-deep); }
 .spin-btn:active:not(:disabled) { transform: translate(-50%, -50%) scale(0.96); }
 .spin-btn:disabled { background: var(--cobalt-line); cursor: default; }
+.spin-btn[aria-disabled='true'] { cursor: progress; }
+.result h2:focus { outline: none; }
+.result h2:focus-visible { outline: 3px solid var(--chili); }
 
 @media (prefers-reduced-motion: reduce) {
   .wheel-rotor.is-spinning { transition: none; }

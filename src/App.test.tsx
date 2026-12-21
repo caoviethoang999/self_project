@@ -88,4 +88,43 @@ describe('App', () => {
     expect(screen.getByRole('region', { name: 'Kết quả' })).toBeInTheDocument();
     vi.useRealTimers();
   });
+
+  it('đổi bộ lọc khi đang quay → vòng quay giữ nguyên các món, kết quả là món trên vòng quay', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const labels = () => slices().map((s) => s.textContent);
+    const before = labels();
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    await user.click(screen.getByRole('button', { name: 'Đồ uống' }));
+    expect(labels()).toEqual(before);
+    finishSpin();
+    const title = within(screen.getByRole('region', { name: 'Kết quả' })).getByRole('heading').textContent!;
+    expect(before.some((l) => l!.includes(title.slice(0, 8)))).toBe(true);
+  });
+
+  it('người dùng trình đọc màn hình: không mất tiêu điểm khi quay và được báo kết quả', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const btn = screen.getByRole('button', { name: 'Quay' });
+    await user.click(btn);
+    expect(btn).not.toBeDisabled();
+    expect(btn).toHaveAttribute('aria-disabled', 'true');
+    expect(btn).toHaveFocus();
+    finishSpin();
+    const card = screen.getByRole('region', { name: 'Kết quả' });
+    const title = within(card).getByRole('heading', { level: 2 });
+    expect(title).toHaveFocus();
+    expect(screen.getByTestId('result-announcer')).toHaveTextContent(`Kết quả: ${title.textContent}`);
+
+    await user.click(within(card).getByRole('button', { name: 'Quay món khác' }));
+    expect(screen.getByRole('button', { name: 'Quay' })).toHaveFocus();
+  });
+
+  it('trình duyệt chặn bộ nhớ → app vẫn mở được', () => {
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    render(<App />);
+    expect(screen.getByRole('button', { name: 'Quay' })).toBeInTheDocument();
+  });
 });

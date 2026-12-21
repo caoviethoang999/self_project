@@ -22,7 +22,7 @@ export function ResultCard({ match, byId, onRespin }: Props) {
           {dish.emoji}
         </span>
         <div>
-          <h2 id="result-title">{dish.name}</h2>
+          <h2 id="result-title" tabIndex={-1}>{dish.name}</h2>
           <p className="facts">
             <span>{CUISINE_LABEL[dish.cuisine]}</span>
             <span>{dish.minutes} phút</span>
