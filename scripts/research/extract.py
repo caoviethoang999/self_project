@@ -6,6 +6,7 @@ import html
 import re
 import sys
 import urllib.request
+import urllib.parse
 
 url = sys.argv[1]
 limit = int(sys.argv[2]) if len(sys.argv) > 2 else 70
@@ -48,7 +49,7 @@ steps = find(lambda l: l.startswith(("cách chế biến", "cách làm", "cách 
 steps_end = find(lambda l: l.startswith(("thành phẩm", "click", "xem thêm", "mời bạn", "bài viết", "trên đây")), (steps or 0) + 1)
 
 print("TITLE", meta("og:title") or (re.search(r"<title>(.*?)</title>", raw, re.S) or [None, ""])[1].strip())
-print("IMAGE", meta("og:image"))
+print("IMAGE", urllib.parse.quote(meta("og:image"), safe=":/?&=%~+,;@"))
 if ing is None and steps is None:
     print("--- (không nhận ra cấu trúc, in đầu trang)")
     print("\n".join(lines[:limit]))
