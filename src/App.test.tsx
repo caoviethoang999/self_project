@@ -98,7 +98,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Đồ uống' }));
     expect(labels()).toEqual(before);
     finishSpin();
-    const title = within(screen.getByRole('region', { name: 'Kết quả' })).getByRole('heading').textContent!;
+    const title = within(screen.getByRole('region', { name: 'Kết quả' })).getByRole('heading', { level: 2 }).textContent!;
     expect(before.some((l) => l!.includes(title.slice(0, 8)))).toBe(true);
   });
 
