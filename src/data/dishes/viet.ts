@@ -1202,6 +1202,7 @@ export const VIET: Dish[] = [
         'Cho cà chua gạch cua vào nồi, nêm bột canh, 2 thìa canh giấm, 2 thìa canh nước mắm, 1/2 thìa canh đường; nấu sôi rồi tắt bếp.',
         'Ướp sườn với tiêu, nước mắm; trụng rau muống. Xếp bún, sườn, riêu, rau, chan nước dùng; ăn với tía tô, chanh, ớt.',
       ],
+      safetyNote: 'Cua đồng có thể mang ký sinh trùng: đun riêu sôi lại vài phút cho gạch cua đông và chín hẳn rồi mới múc.',
       source: { name: 'Điện Máy Xanh', url: 'https://www.dienmayxanh.com/vao-bep/cach-nau-canh-bun-rieu-cua-dam-vi-mien-bac-thom-ngon-hap-dan-07793' },
       alternatives: [
         { name: 'VnExpress (bún riêu cua truyền thống Hà Nội)', url: 'https://vnexpress.net/bun-rieu-cua-truyen-thong-ha-noi-4404751.html' },

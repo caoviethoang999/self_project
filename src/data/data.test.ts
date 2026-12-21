@@ -82,6 +82,15 @@ describe('dữ liệu', () => {
     expect(needsDonenessNote({ ...r, items: [{ name: 'Nước (hoặc nước dùng gà)', amount: '500 ml' }] })).toBe(false);
   });
 
+  it('cua, ốc, sò, hến, huyết, bò xay cũng phải hướng dẫn nấu chín', () => {
+    const r: Recipe = { servings: 1, items: [{ name: 'Riêu cua', amount: '300 g' }], steps: ['Nấu riêu'] };
+    expect(needsDonenessNote(r)).toBe(true);
+    expect(needsDonenessNote({ ...r, items: [{ ingredientId: 'cua', name: 'Cua đồng xay', amount: '1' }] })).toBe(true);
+    for (const n of ['Ốc bươu', 'Sò huyết', 'Hến', 'Huyết heo luộc', 'Thịt bò xay'])
+      expect(needsDonenessNote({ ...r, items: [{ name: n, amount: '1' }] }), n).toBe(true);
+    expect(needsDonenessNote({ ...r, items: [{ name: 'Gốc ngò rí', amount: '1' }] })).toBe(false);
+  });
+
   it('món có source: url https, có tên', () => {
     const bad = DISHES.filter((d) => d.recipe?.source && !(d.recipe.source.url.startsWith('https://') && d.recipe.source.name.trim())).map((d) => d.id);
     expect(bad).toEqual([]);
