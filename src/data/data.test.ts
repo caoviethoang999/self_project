@@ -8,6 +8,7 @@ import type { Recipe } from './types';
 const STAPLE_IDS = ['muoi', 'duong', 'tieu', 'nuoc-mam', 'nuoc-tuong', 'dau-an', 'toi', 'hanh-tim', 'nuoc'];
 const MIN_DISHES = 100;
 const MIN_RECIPES = 20;
+const MIN_SOURCED = 110;
 
 describe('dữ liệu', () => {
   it('id món không trùng', () => {
@@ -105,5 +106,17 @@ describe('dữ liệu', () => {
   it('món có image: url https, có ghi nguồn ảnh và link bài gốc', () => {
     const bad = DISHES.filter((d) => d.image && !(d.image.url.startsWith('https://') && d.image.credit.trim() && d.image.pageUrl.startsWith('https://'))).map((d) => d.id);
     expect(bad).toEqual([]);
+  });
+
+  it('mọi món có recipe, recipe.source, 2–3 alternatives và image', () => {
+    const bad = DISHES.filter((d) => {
+      const n = d.recipe?.alternatives?.length ?? 0;
+      return !d.recipe || !d.recipe.source || n < 2 || n > 3 || !d.image;
+    }).map((d) => d.id);
+    expect(bad).toEqual([]);
+  });
+
+  it(`có ít nhất ${MIN_SOURCED} món`, () => {
+    expect(DISHES.length).toBeGreaterThanOrEqual(MIN_SOURCED);
   });
 });

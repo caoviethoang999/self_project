@@ -72,7 +72,7 @@ export function ResultCard({ match, byId, onRespin }: Props) {
           ))}
       </ul>
 
-      {dish.recipe ? (
+      {dish.recipe && (
         <div className="recipe">
           <h3>Công thức cho {dish.recipe.servings} người</h3>
           <ul className="recipe-items">
@@ -111,19 +111,12 @@ export function ResultCard({ match, byId, onRespin }: Props) {
             </div>
           )}
         </div>
-      ) : (
-        <p className="hint">Món này chưa có công thức trong app. Tìm cách làm:</p>
       )}
 
       <div className="result-actions">
         <a className="btn-secondary" href={`https://www.youtube.com/results?search_query=${q}`} target="_blank" rel="noopener noreferrer">
           Xem cách làm trên YouTube
         </a>
-        {!dish.recipe?.source && (
-          <a className="btn-secondary" href={`https://www.google.com/search?q=${q}`} {...ext}>
-            Tìm trên Google
-          </a>
-        )}
         <button type="button" className="btn-primary" onClick={onRespin}>
           Quay món khác
         </button>

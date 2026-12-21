@@ -58,6 +58,5 @@ describe('ResultCard', () => {
     const refs = screen.getByRole('list', { name: 'Tham khảo thêm' });
     expect(within(refs).getByRole('link', { name: 'Cooky' })).toHaveAttribute('href', 'https://www.cooky.vn/ga-kho-gung');
     expect(within(refs).getByRole('link', { name: 'VnExpress' })).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.queryByText(/chưa có công thức/)).toBeNull();
   });
 });
