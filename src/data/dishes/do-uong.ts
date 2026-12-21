@@ -412,7 +412,34 @@ export const DRINKS: Dish[] = [
       ],
     },
   },
-  { id: 'lassi-xoai', name: 'Lassi xoài', cuisine: 'a-khac', kind: 'do-uong', emoji: '🥭', description: 'Đồ uống Ấn Độ từ sữa chua và xoài xay, béo và mát.', ingredients: ['xoai', 'sua-chua', 'sua-tuoi'], minutes: 5, difficulty: 1 },
-  { id: 'nuoc-ep-tao-ca-rot', name: 'Nước ép táo cà rốt', cuisine: 'au-khac', kind: 'do-uong', emoji: '🍎', description: 'Táo và cà rốt ép tươi, ngọt nhẹ, nhiều vitamin.', ingredients: ['tao', 'ca-rot'], minutes: 10, difficulty: 1 },
-  { id: 'milkshake-chuoi', name: 'Milkshake chuối', cuisine: 'my', kind: 'do-uong', emoji: '🍌', description: 'Chuối xay với sữa tươi, kem và đá, đặc mịn kiểu Mỹ.', ingredients: ['chuoi', 'sua-tuoi', 'kem-tuoi', 'da'], minutes: 5, difficulty: 1 },
+  {
+    id: 'tra-dao-cam-sa', name: 'Trà đào cam sả', cuisine: 'viet', kind: 'do-uong', emoji: '🍑',
+    description: 'Nước sả đun ngâm trà túi lọc hương đào, thêm nước cam vắt, đường, đào ngâm và đá.',
+    ingredients: ['tra', 'cam', 'sa', 'duong', 'da'], minutes: 30, difficulty: 1,
+    image: { url: 'https://cdn.tgdd.vn/Files/2017/07/25/1006581/cach-lam-tra-dao-cam-sa-da-khat-ngay-he-760x367.jpg', credit: 'Điện Máy Xanh', pageUrl: 'https://www.dienmayxanh.com/vao-bep/cach-lam-tra-dao-cam-sa-da-khat-ngay-he-00787' },
+    recipe: {
+      servings: 2,
+      items: [
+        { ingredientId: 'sa', name: 'Sả', amount: '2 cây' },
+        { ingredientId: 'nuoc', name: 'Nước', amount: '1 lít' },
+        { ingredientId: 'tra', name: 'Trà túi lọc hương đào', amount: '3 túi (6 g)' },
+        { ingredientId: 'duong', name: 'Đường', amount: '30 g' },
+        { ingredientId: 'cam', name: 'Cam', amount: '1 trái' },
+        { name: 'Đào ngâm', amount: '4 miếng' },
+        { ingredientId: 'da', name: 'Đá viên', amount: '1 ít' },
+      ],
+      steps: [
+        'Đun sôi 1 lít nước với 2 cây sả cắt khúc khoảng 15 phút, vớt sả ra.',
+        'Lấy 200 ml nước sả ngâm 3 túi trà khoảng 10 phút.',
+        'Cắt một lát cam mỏng để trang trí, phần còn lại vắt lấy nước, đổ vào trà cùng đường, khuấy tan.',
+        'Cho đá vào ly, rót trà, thêm đào ngâm, lát cam và khúc sả.',
+      ],
+      source: { name: 'Điện Máy Xanh', url: 'https://www.dienmayxanh.com/vao-bep/cach-lam-tra-dao-cam-sa-da-khat-ngay-he-00787' },
+      alternatives: [
+        { name: 'VnExpress (đào ngâm, trà đào cam sả)', url: 'https://vnexpress.net/doi-song-cooking-dao-ngam-tra-dao-cam-sa-4492323.html' },
+        { name: 'FPT Shop', url: 'https://fptshop.com.vn/tin-tuc/dien-may/cach-lam-tra-dao-cam-sa-158409' },
+        { name: 'FPT Shop (đào ngâm và trà đào cam sả)', url: 'https://fptshop.com.vn/tin-tuc/dien-may/cach-lam-dao-ngam-tra-dao-cam-sa-190509' },
+      ],
+    },
+  },
 ];

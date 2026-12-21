@@ -37,6 +37,7 @@ export const INGREDIENTS: Ingredient[] = [
     ['ca-phi-le', 'Cá phi lê', ['cá basa', 'cá diêu hồng']],
     ['ngheu', 'Nghêu', ['ngao']],
     ['ca-ngu-hop', 'Cá ngừ hộp'],
+    ['cua', 'Cua', ['cua đồng', 'riêu cua']],
   ]),
   ...g('rau-cu', [
     ['hanh-la', 'Hành lá'],
@@ -92,6 +93,8 @@ export const INGREDIENTS: Ingredient[] = [
     ['mien', 'Miến'],
     ['banh-trang', 'Bánh tráng', ['bánh đa nem']],
     ['mi-udon', 'Mì udon'],
+    ['gao-nep', 'Gạo nếp', ['nếp']],
+    ['hu-tieu', 'Hủ tiếu', ['bún khô']],
   ]),
   ...g('dau-hat', [
     ['dau-hu', 'Đậu hũ', ['đậu phụ', 'tàu hũ']],
@@ -114,6 +117,7 @@ export const INGREDIENTS: Ingredient[] = [
   ...g('gia-vi', [
     ['dau-hao', 'Dầu hào'],
     ['tuong-ot', 'Tương ớt'],
+    ['mam-tom', 'Mắm tôm'],
     ['ca-ri', 'Bột cà ri'],
     ['nuoc-cot-dua', 'Nước cốt dừa'],
     ['gochujang', 'Tương ớt Hàn', ['gochujang']],
