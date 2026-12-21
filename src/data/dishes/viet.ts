@@ -175,7 +175,7 @@ export const VIET: Dish[] = [
       ],
       steps: [
         'Nhặt rau, rửa sạch, vò nhẹ. Ướp tôm với chút nước mắm, tiêu.',
-        'Phi hành tím với dầu, cho tôm vào xào đến khi tôm đỏ và săn lại.',
+        'Phi hành tím với dầu, cho tôm vào xào đến khi tôm đỏ, săn lại và chín hẳn.',
         'Đổ nước vào, đun sôi, nêm nước mắm và muối cho vừa.',
         'Cho rau vào, đun sôi lại 2–3 phút đến khi rau mềm thì tắt bếp.',
       ],

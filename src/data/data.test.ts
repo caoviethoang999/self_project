@@ -4,7 +4,10 @@ import { DISHES } from './dishes';
 import { DRINKS } from './dishes/do-uong';
 
 const STAPLE_IDS = ['muoi', 'duong', 'tieu', 'nuoc-mam', 'nuoc-tuong', 'dau-an', 'toi', 'hanh-tim', 'nuoc'];
-const MIN_DISHES = 30;
+const MIN_DISHES = 100;
+const MIN_RECIPES = 20;
+/** Nguyên liệu cần nấu chín kỹ: công thức có chúng phải nhắc đến độ chín. */
+const MUST_COOK = ['thit-ga', 'thit-heo', 'suon-heo', 'thit-xay', 'thit-vit', 'thit-xong-khoi', 'tom', 'muc', 'ngheu', 'ca-hoi', 'ca-phi-le'];
 
 describe('dữ liệu', () => {
   it('id món không trùng', () => {
@@ -58,5 +61,20 @@ describe('dữ liệu', () => {
 
   it(`có ít nhất ${MIN_DISHES} món`, () => {
     expect(DISHES.length).toBeGreaterThanOrEqual(MIN_DISHES);
+  });
+
+  it(`có ít nhất ${MIN_RECIPES} món có công thức đầy đủ`, () => {
+    expect(DISHES.filter((d) => d.recipe).length).toBeGreaterThanOrEqual(MIN_RECIPES);
+  });
+
+  it('công thức có thịt gia cầm, thịt heo, thịt xay hoặc hải sản phải hướng dẫn nấu chín', () => {
+    const bad = DISHES.filter(
+      (d) =>
+        d.recipe &&
+        d.recipe.items.some((it) => it.ingredientId && MUST_COOK.includes(it.ingredientId)) &&
+        !d.recipe.safetyNote &&
+        !d.recipe.steps.some((s) => s.includes('chín')),
+    ).map((d) => d.id);
+    expect(bad).toEqual([]);
   });
 });
