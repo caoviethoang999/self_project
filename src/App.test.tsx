@@ -1,0 +1,91 @@
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+
+const wheel = () => screen.getByTestId('wheel-rotor');
+const slices = () => screen.queryAllByTestId('wheel-slice');
+const finishSpin = () => fireEvent.transitionEnd(wheel());
+
+async function pickIngredient(user: ReturnType<typeof userEvent.setup>, query: string, name: string) {
+  const box = screen.getByLabelText('Tìm nguyên liệu');
+  await user.clear(box);
+  await user.type(box, query);
+  await user.click(within(screen.getByTestId('fridge-results')).getByRole('button', { name }));
+  await user.clear(box);
+}
+
+beforeEach(() => {
+  localStorage.clear();
+});
+afterEach(() => vi.restoreAllMocks());
+
+describe('App', () => {
+  it('lần đầu mở: có nút Quay và vòng quay tối đa 12 ô', () => {
+    render(<App />);
+    expect(screen.getByRole('button', { name: 'Quay' })).toBeEnabled();
+    expect(slices().length).toBeGreaterThan(0);
+    expect(slices().length).toBeLessThanOrEqual(12);
+  });
+
+  it('chỉ còn 1 món phù hợp → quay ra đúng món đó, kèm "Cần mua thêm"', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Đồ uống' }));
+    await pickIngredient(user, 'matcha', 'Bột matcha');
+    expect(slices()).toHaveLength(1);
+
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    finishSpin();
+    const card = screen.getByRole('region', { name: 'Kết quả' });
+    expect(within(card).getByRole('heading', { name: /Matcha latte/ })).toBeInTheDocument();
+    expect(within(card).getByText('Cần mua thêm: Sữa tươi')).toBeInTheDocument();
+  });
+
+  it('bấm Quay liên tục khi đang quay → chỉ quay một lần', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const before = wheel().style.transform;
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    const during = wheel().style.transform;
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    expect(during).not.toBe(before);
+    expect(wheel().style.transform).toBe(during);
+    finishSpin();
+    expect(screen.getAllByRole('region', { name: 'Kết quả' })).toHaveLength(1);
+    expect(screen.getByText(/Đã quay gần đây \(1\)/)).toBeInTheDocument();
+  });
+
+  it('không còn món nào → gợi ý nới lọc, bấm vào thì vòng quay quay lại', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Không thiếu gì' }));
+    await pickIngredient(user, 'thit ga', 'Thịt gà');
+    expect(slices()).toHaveLength(0);
+    expect(screen.getByText(/Chưa có món nào hợp/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Quay' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Cho phép thiếu 2 nguyên liệu' }));
+    expect(slices().length).toBeGreaterThan(0);
+  });
+
+  it('mở lại app → tủ lạnh vẫn giữ nguyên', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+    await pickIngredient(user, 'trung', 'Trứng');
+    unmount();
+    render(<App />);
+    const chip = within(screen.getByTestId('fridge-selected')).getByRole('button', { name: 'Trứng' });
+    expect(chip).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('nếu sự kiện kết thúc hiệu ứng không tới, kết quả vẫn hiện sau ~4 giây', () => {
+    vi.useFakeTimers();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Quay' }));
+    expect(screen.queryByRole('region', { name: 'Kết quả' })).toBeNull();
+    act(() => vi.advanceTimersByTime(4500));
+    expect(screen.getByRole('region', { name: 'Kết quả' })).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+});

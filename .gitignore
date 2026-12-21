@@ -4,3 +4,4 @@ dev-dist
 .superpowers
 *.local
 .DS_Store
+.playwright-mcp
