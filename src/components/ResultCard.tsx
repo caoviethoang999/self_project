@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CUISINE_LABEL, type Ingredient } from '../data/types';
 import type { Match } from '../logic/filter';
 
@@ -14,13 +15,37 @@ export function ResultCard({ match, byId, onRespin }: Props) {
   const name = (id: string) => byId.get(id)?.name ?? id;
   const usedFridge = have.length > 0;
   const q = encodeURIComponent(`cách làm ${dish.name}`);
+  const [brokenImage, setBrokenImage] = useState<string | null>(null);
+  const showImage = dish.image && brokenImage !== dish.id;
+  const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
   return (
     <section className="result" aria-label="Kết quả">
+      <figure className="result-media">
+        {showImage ? (
+          <img
+            src={dish.image!.url}
+            alt={dish.name}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setBrokenImage(dish.id)}
+          />
+        ) : (
+          <div className="dish-fallback" data-testid="dish-fallback" aria-hidden="true">
+            {dish.emoji}
+          </div>
+        )}
+        {showImage && (
+          <figcaption>
+            <a href={dish.image!.pageUrl} {...ext}>
+              Ảnh: {dish.image!.credit}
+            </a>
+          </figcaption>
+        )}
+      </figure>
+
       <div className="result-head">
-        <span className="result-emoji" aria-hidden="true">
-          {dish.emoji}
-        </span>
         <div>
           <h2 id="result-title" tabIndex={-1}>{dish.name}</h2>
           <p className="facts">
@@ -64,6 +89,27 @@ export function ResultCard({ match, byId, onRespin }: Props) {
             ))}
           </ol>
           {dish.recipe.safetyNote && <p className="safety">{dish.recipe.safetyNote}</p>}
+          {dish.recipe.source && (
+            <p className="source">
+              <a href={dish.recipe.source.url} {...ext}>
+                Theo: {dish.recipe.source.name}
+              </a>
+            </p>
+          )}
+          {dish.recipe.alternatives && dish.recipe.alternatives.length > 0 && (
+            <div className="refs">
+              <h4 id="refs-title">Tham khảo thêm</h4>
+              <ul aria-labelledby="refs-title">
+                {dish.recipe.alternatives.map((a) => (
+                  <li key={a.url}>
+                    <a href={a.url} {...ext}>
+                      {a.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       ) : (
         <p className="hint">Món này chưa có công thức trong app. Tìm cách làm:</p>
@@ -73,9 +119,11 @@ export function ResultCard({ match, byId, onRespin }: Props) {
         <a className="btn-secondary" href={`https://www.youtube.com/results?search_query=${q}`} target="_blank" rel="noopener noreferrer">
           Xem cách làm trên YouTube
         </a>
-        <a className="btn-secondary" href={`https://www.google.com/search?q=${q}`} target="_blank" rel="noopener noreferrer">
-          Tìm trên Google
-        </a>
+        {!dish.recipe?.source && (
+          <a className="btn-secondary" href={`https://www.google.com/search?q=${q}`} {...ext}>
+            Tìm trên Google
+          </a>
+        )}
         <button type="button" className="btn-primary" onClick={onRespin}>
           Quay món khác
         </button>

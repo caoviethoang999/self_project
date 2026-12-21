@@ -143,8 +143,16 @@ button, input { font: inherit; color: inherit; }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .result { animation: none; } }
+.result { overflow: hidden; }
+.result-media { margin: -20px -20px 16px; position: relative; }
+.result-media img, .dish-fallback { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--cobalt-soft); }
+.dish-fallback { display: grid; place-items: center; font-size: 5rem; }
+.result-media figcaption { position: absolute; right: 8px; bottom: 8px; }
+.result-media figcaption a {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem;
+  background: rgba(20, 43, 102, 0.78); color: var(--paper); text-decoration: none;
+}
 .result-head { display: flex; gap: 14px; align-items: center; }
-.result-emoji { font-size: 2.75rem; line-height: 1; }
 .result h2 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--cobalt-deep); }
 .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
 .facts span { font-size: 0.85rem; padding: 2px 10px; border-radius: 999px; background: var(--cobalt-soft); color: var(--cobalt-deep); }
@@ -169,6 +177,12 @@ button, input { font: inherit; color: inherit; }
 .steps li::marker { color: var(--cobalt); font-weight: 800; }
 .safety { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid var(--chili); background: #fdf0f1; border-radius: 4px; font-size: 0.95rem; }
 
+.source { margin: 14px 0 0; font-size: 0.95rem; }
+.source a, .refs a { color: var(--cobalt); font-weight: 500; text-underline-offset: 3px; }
+.refs { margin-top: 8px; }
+.refs h4 { margin: 0; font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.refs ul { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; margin: 4px 0 0; font-size: 0.95rem; }
+.refs li { min-height: 32px; display: flex; align-items: center; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .result-actions .btn-primary { margin-left: auto; }
 
