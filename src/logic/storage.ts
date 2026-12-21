@@ -1,0 +1,58 @@
+import { DEFAULT_FILTERS, type Filters } from './filter';
+
+export const STORAGE_KEY = 'food-roulette:v1';
+export const HISTORY_LIMIT = 20;
+
+export interface HistoryEntry {
+  dishId: string;
+  at: number;
+}
+
+export interface SavedState {
+  filters: Filters;
+  history: HistoryEntry[];
+}
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const oneOf = <T>(v: unknown, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback);
+
+export function loadState(storage: Storage, validIngredientIds: Set<string>, validDishIds: Set<string>): SavedState {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(storage.getItem(STORAGE_KEY) ?? 'null');
+  } catch {
+    raw = null;
+  }
+  const root = isObj(raw) ? raw : {};
+  const f = isObj(root.filters) ? root.filters : {};
+
+  const filters: Filters = {
+    fridge: Array.isArray(f.fridge)
+      ? [...new Set(f.fridge.filter((id): id is string => typeof id === 'string' && validIngredientIds.has(id)))]
+      : DEFAULT_FILTERS.fridge,
+    maxMissing: oneOf(f.maxMissing, [0, 1, 2] as const, DEFAULT_FILTERS.maxMissing),
+    maxMinutes: oneOf(f.maxMinutes, [15, 30, 60, null] as const, DEFAULT_FILTERS.maxMinutes),
+    kind: oneOf(f.kind, ['food', 'drink', 'all'] as const, DEFAULT_FILTERS.kind),
+  };
+
+  const history = Array.isArray(root.history)
+    ? root.history
+        .filter((h): h is HistoryEntry => isObj(h) && typeof h.dishId === 'string' && validDishIds.has(h.dishId) && typeof h.at === 'number')
+        .map(({ dishId, at }) => ({ dishId, at }))
+        .slice(0, HISTORY_LIMIT)
+    : [];
+
+  return { filters, history };
+}
+
+export function saveState(storage: Storage, s: SavedState): void {
+  try {
+    storage.setItem(STORAGE_KEY, JSON.stringify(s));
+  } catch {
+    // Hết dung lượng hoặc trình duyệt chặn lưu trữ: bỏ qua, app vẫn chạy.
+  }
+}
+
+export function addHistory(history: HistoryEntry[], dishId: string, at: number): HistoryEntry[] {
+  return [{ dishId, at }, ...history].slice(0, HISTORY_LIMIT);
+}
