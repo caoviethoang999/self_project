@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { INGREDIENTS, INGREDIENT_BY_ID } from './ingredients';
 import { DISHES } from './dishes';
 import { DRINKS } from './dishes/do-uong';
+import { needsDonenessNote } from './safety';
+import type { Recipe } from './types';
 
 const STAPLE_IDS = ['muoi', 'duong', 'tieu', 'nuoc-mam', 'nuoc-tuong', 'dau-an', 'toi', 'hanh-tim', 'nuoc'];
 const MIN_DISHES = 100;
 const MIN_RECIPES = 20;
-/** Nguyên liệu cần nấu chín kỹ: công thức có chúng phải nhắc đến độ chín. */
-const MUST_COOK = ['thit-ga', 'thit-heo', 'suon-heo', 'thit-xay', 'thit-vit', 'thit-xong-khoi', 'tom', 'muc', 'ngheu', 'ca-hoi', 'ca-phi-le'];
 
 describe('dữ liệu', () => {
   it('id món không trùng', () => {
@@ -68,13 +68,42 @@ describe('dữ liệu', () => {
   });
 
   it('công thức có thịt gia cầm, thịt heo, thịt xay hoặc hải sản phải hướng dẫn nấu chín', () => {
-    const bad = DISHES.filter(
-      (d) =>
-        d.recipe &&
-        d.recipe.items.some((it) => it.ingredientId && MUST_COOK.includes(it.ingredientId)) &&
-        !d.recipe.safetyNote &&
-        !d.recipe.steps.some((s) => s.includes('chín')),
-    ).map((d) => d.id);
+    const bad = DISHES.filter((d) => d.recipe && needsDonenessNote(d.recipe)).map((d) => d.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('kiểm tra an toàn bắt cả dòng nguyên liệu không gắn mã, theo tên', () => {
+    const r: Recipe = { servings: 1, items: [{ name: 'Thịt gà', amount: '1' }], steps: ['Xào lên'] };
+    expect(needsDonenessNote(r)).toBe(true);
+    expect(needsDonenessNote({ ...r, steps: ['Xào đến khi chín'] })).toBe(false);
+    expect(needsDonenessNote({ ...r, items: [{ name: 'Cà chua', amount: '1' }] })).toBe(false);
+    expect(needsDonenessNote({ ...r, items: [{ name: 'Trứng gà', amount: '2 quả' }] })).toBe(false);
+    expect(needsDonenessNote({ ...r, items: [{ name: 'Nước (hoặc nước dùng gà)', amount: '500 ml' }] })).toBe(false);
+  });
+
+  it('món có source: url https, có tên', () => {
+    const bad = DISHES.filter((d) => d.recipe?.source && !(d.recipe.source.url.startsWith('https://') && d.recipe.source.name.trim())).map((d) => d.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('món có alternatives: 2–3 link https, khác nguồn chính và khác nhau', () => {
+    const bad = DISHES.filter((d) => {
+      const alts = d.recipe?.alternatives;
+      if (!alts) return false;
+      const urls = alts.map((a) => a.url);
+      return (
+        alts.length < 2 || alts.length > 3 ||
+        !urls.every((u) => u.startsWith('https://')) ||
+        !alts.every((a) => a.name.trim()) ||
+        new Set(urls).size !== urls.length ||
+        urls.includes(d.recipe!.source?.url ?? '')
+      );
+    }).map((d) => d.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('món có image: url https, có ghi nguồn ảnh và link bài gốc', () => {
+    const bad = DISHES.filter((d) => d.image && !(d.image.url.startsWith('https://') && d.image.credit.trim() && d.image.pageUrl.startsWith('https://'))).map((d) => d.id);
     expect(bad).toEqual([]);
   });
 });

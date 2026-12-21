@@ -27,11 +27,29 @@ export interface RecipeItem {
   amount: string;
 }
 
+export interface SourceLink {
+  name: string;
+  url: string;
+}
+
+export interface DishImage {
+  /** ảnh nhúng trực tiếp từ bài công thức nguồn */
+  url: string;
+  /** tên trang sở hữu ảnh */
+  credit: string;
+  /** bài gốc chứa ảnh */
+  pageUrl: string;
+}
+
 export interface Recipe {
   servings: number;
   items: RecipeItem[];
   steps: string[];
   safetyNote?: string;
+  /** nguồn chính: định lượng lấy theo trang này */
+  source?: SourceLink;
+  /** 2–3 trang tham khảo khác */
+  alternatives?: SourceLink[];
 }
 
 export interface Dish {
@@ -46,6 +64,7 @@ export interface Dish {
   minutes: number;
   difficulty: 1 | 2 | 3;
   recipe?: Recipe;
+  image?: DishImage;
 }
 
 export const CUISINE_LABEL: Record<Cuisine, string> = {

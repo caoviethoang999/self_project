@@ -45,6 +45,13 @@ describe('loadState', () => {
   });
 });
 
+describe('món bị xoá khỏi dữ liệu', () => {
+  it('lịch sử chứa id món đã bị xoá bị bỏ qua', () => {
+    s.setItem(STORAGE_KEY, JSON.stringify({ filters: DEFAULT_FILTERS, history: [{ dishId: 'goulash', at: 1 }, { dishId: 'com', at: 2 }] }));
+    expect(loadState(s, ING, DISH).history).toEqual([{ dishId: 'com', at: 2 }]);
+  });
+});
+
 describe('saveState', () => {
   it('lưu rồi đọc lại đúng', () => {
     const st: SavedState = { filters: { fridge: ['trung'], maxMissing: 1, maxMinutes: 15, kind: 'food' }, history: [{ dishId: 'com', at: 5 }] };
