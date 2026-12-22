@@ -1632,4 +1632,112 @@ export const DRINKS: Dish[] = [
       ],
     },
   },
+  {
+    id: 'sinh-to-mang-cau', name: 'Sinh tố mãng cầu', cuisine: 'viet', kind: 'do-uong', emoji: '🥤',
+    description: 'Mãng cầu xiêm chua ngọt xay với sữa chua và sữa đặc.',
+    ingredients: ['sua-chua', 'sua-dac'], minutes: 10, difficulty: 1,
+    image: { url: 'https://delightfulplate.com/wp-content/uploads/2020/08/Soursop-Smoothie-Sinh-to-Mang-Cau.jpg', credit: 'Delightful Plate', pageUrl: 'https://delightfulplate.com/soursop-smoothie-sinh-to-mang-cau/' },
+    recipe: {
+      servings: 2,
+      items: [
+        { name: 'Thịt mãng cầu xiêm đã bỏ hạt', amount: '255 g' },
+        { ingredientId: 'sua-chua', name: 'Sữa chua', amount: '100 g' },
+        { ingredientId: 'sua-dac', name: 'Sữa đặc', amount: '2–3 muỗng canh' },
+        { name: 'Đá viên', amount: '8–10 viên' },
+      ],
+      steps: [
+        'Bỏ thật sạch hạt mãng cầu.',
+        'Cho mãng cầu, sữa chua, sữa đặc và đá vào máy, xay mịn.',
+        'Rót ra 2 ly, uống ngay.',
+      ],
+      safetyNote: 'Hạt mãng cầu xiêm có độc: nhặt sạch hạt trước khi xay.',
+      source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/soursop-smoothie-sinh-to-mang-cau/' },
+      alternatives: [
+        { name: 'Runaway Rice', url: 'https://runawayrice.com/drinks/avocado-smoothie-sinh-to-bo/' },
+        { name: 'Vicky Pham', url: 'https://vickypham.com/blog/avocado-shake-traditional/' },
+      ],
+    },
+  },
+  {
+    id: 'whiskey-sour', name: 'Whiskey sour', cuisine: 'my', kind: 'do-uong', emoji: '🥃',
+    description: 'Cocktail whiskey chua ngọt lắc đá, trang trí cam và anh đào.',
+    ingredients: ['cam'], minutes: 5, difficulty: 1,
+    image: { url: 'https://www.tasteofhome.com/wp-content/uploads/2018/01/exps37202_THE1213734_37202.jpg', credit: 'Taste of Home', pageUrl: 'https://www.tasteofhome.com/recipes/whiskey-sour/' },
+    recipe: {
+      servings: 1,
+      items: [
+        { name: 'Rượu whiskey', amount: '60 ml' },
+        { name: 'Sour mix (nước chanh đường)', amount: '45 ml' },
+        { name: 'Đá viên', amount: 'vừa đủ' },
+        { ingredientId: 'cam', name: 'Cam', amount: '1 miếng' },
+        { ingredientId: 'anh-dao', name: 'Anh đào ngâm', amount: '1 quả' },
+      ],
+      steps: [
+        'Cho đá vào 3/4 bình lắc, thêm whiskey và sour mix.',
+        'Lắc 10–15 giây đến khi ngoài bình đọng sương.',
+        'Lọc ra ly lạnh, trang trí cam và anh đào.',
+      ],
+      safetyNote: 'Đồ uống có cồn: không dành cho người dưới 18 tuổi, người có thai và người lái xe.',
+      source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/whiskey-sour/' },
+      alternatives: [
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/whiskey-sour.html' },
+        { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/classic-whiskey-sour-recipe/' },
+      ],
+    },
+  },
+  {
+    id: 'paloma', name: 'Paloma (cocktail tequila bưởi)', cuisine: 'my-latin', kind: 'do-uong', emoji: '🍹',
+    description: 'Tequila, bưởi hồng và chanh trong ly viền muối, thêm soda bưởi.',
+    ingredients: ['chanh'], minutes: 5, difficulty: 1,
+    image: { url: 'https://images.themodernproper.com/production/posts/2022/Paloma_Shot3_130.jpg?w=960&h=540&q=82&fm=jpg&fit=crop&dm=1744512603&s=65cc8c7f94bb66c366be895e44df0df1', credit: 'The Modern Proper', pageUrl: 'https://themodernproper.com/paloma' },
+    recipe: {
+      servings: 1,
+      items: [
+        { name: 'Rượu tequila trắng', amount: '60 ml' },
+        { name: 'Nước ép bưởi', amount: '45 ml' },
+        { ingredientId: 'chanh', name: 'Nước cốt chanh', amount: '30 ml' },
+        { name: 'Rượu đắng Angostura', amount: '2 giọt lắc' },
+        { name: 'Soda bưởi', amount: '60 ml' },
+        { ingredientId: 'muoi', name: 'Muối', amount: '1 muỗng canh' },
+        { name: 'Đá viên, múi bưởi', amount: 'vừa đủ' },
+      ],
+      steps: [
+        'Chà múi bưởi quanh miệng ly, chấm muối, cho đá vào.',
+        'Lắc tequila, nước bưởi, nước chanh, rượu đắng với đá khoảng 20 giây.',
+        'Lọc vào ly, rót soda bưởi, trang trí múi bưởi.',
+      ],
+      safetyNote: 'Đồ uống có cồn: không dành cho người dưới 18 tuổi, người có thai và người lái xe. Bưởi có thể tương tác với một số thuốc.',
+      source: { name: 'The Modern Proper', url: 'https://themodernproper.com/paloma' },
+      alternatives: [
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/paloma/' },
+        { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/paloma.html' },
+      ],
+    },
+  },
+  {
+    id: 'daiquiri', name: 'Daiquiri', cuisine: 'my-latin', kind: 'do-uong', emoji: '🍸',
+    description: 'Cocktail rum trắng, chanh và si-rô đường, gọn và cân bằng.',
+    ingredients: ['chanh'], minutes: 5, difficulty: 1,
+    image: { url: 'https://www.tasteofhome.com/wp-content/uploads/2024/06/Daiquiri_EXPS_TOHVP24_276915_MF_05_28_2.jpg', credit: 'Taste of Home', pageUrl: 'https://www.tasteofhome.com/recipes/daiquiri/' },
+    recipe: {
+      servings: 1,
+      items: [
+        { name: 'Rượu rum trắng', amount: '60 ml' },
+        { ingredientId: 'chanh', name: 'Nước cốt chanh', amount: '22 ml' },
+        { name: 'Si-rô đường', amount: '15 ml' },
+        { name: 'Đá viên', amount: 'vừa đủ' },
+      ],
+      steps: [
+        'Cho đá vào 3/4 bình lắc, thêm rum, nước cốt chanh và si-rô đường.',
+        'Lắc 10–15 giây đến khi ngoài bình đọng sương.',
+        'Lọc kỹ ra ly coupe đã ướp lạnh.',
+      ],
+      safetyNote: 'Đồ uống có cồn: không dành cho người dưới 18 tuổi, người có thai và người lái xe.',
+      source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/daiquiri/' },
+      alternatives: [
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/daiquiri.html' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/frozen-strawberry-daiquiri/' },
+      ],
+    },
+  },
 ];

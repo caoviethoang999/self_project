@@ -88,7 +88,7 @@ const UNTAGGED: [id: string, name: RegExp][] = [
   ['cu-cai-do', /^củ cải đỏ/i],
   ['khoai-mi', /^khoai mì/i],
   ['khoai-mon', /^khoai (môn|mỡ)/i],
-  ['mang', /^măng/i],
+  ['mang', /^măng(?! (tây|cụt))/i],
   ['he', /^hẹ$/i],
   ['toi-tay', /^tỏi tây/i],
   ['la-dua', /^lá dứa/i],
