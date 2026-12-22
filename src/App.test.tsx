@@ -17,6 +17,7 @@ async function pickIngredient(user: ReturnType<typeof userEvent.setup>, query: s
 
 beforeEach(() => {
   localStorage.clear();
+  window.history.replaceState(null, '', '/self_project/');
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -196,5 +197,52 @@ describe('App', () => {
     expect(screen.getByText(/Chỉ tính khi bạn đã chọn đồ trong tủ lạnh/)).toBeInTheDocument();
     await pickIngredient(user, 'trung', 'Trứng');
     expect(screen.queryByText(/Chỉ tính khi bạn đã chọn đồ trong tủ lạnh/)).toBeNull();
+  });
+
+  it('"Tủ lạnh nhà bạn" nằm trước "Quay theo loại"', () => {
+    render(<App />);
+    const fridge = screen.getByRole('region', { name: 'Tủ lạnh nhà bạn' });
+    const category = screen.getByRole('region', { name: 'Quay theo loại' });
+    expect(fridge.compareDocumentPosition(category) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('mở link riêng của một món → hiện công thức món đó, không tính là một lượt quay', () => {
+    window.history.replaceState(null, '', '/self_project/?mon=pho-bo');
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Phở bò' })).toBeInTheDocument();
+    expect(document.title).toBe('Phở bò | Vòng quay món ăn');
+    expect(screen.queryByText(/Đã quay gần đây/)).toBeNull();
+  });
+
+  it('link món không tồn tại → app mở bình thường và báo không tìm thấy', () => {
+    window.history.replaceState(null, '', '/self_project/?mon=khong-co');
+    render(<App />);
+    expect(screen.queryByRole('region', { name: 'Kết quả' })).toBeNull();
+    expect(screen.getByText(/Không tìm thấy món trong link này/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Quay' })).toBeEnabled();
+  });
+
+  it('quay xong thì địa chỉ là link của món; nút quay lại của trình duyệt đóng công thức', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    finishSpin();
+    expect(window.location.search).toMatch(/^\?mon=[a-z0-9-]+$/);
+    act(() => {
+      window.history.replaceState(null, '', '/self_project/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.queryByRole('region', { name: 'Kết quả' })).toBeNull();
+    expect(document.title).toBe('Vòng quay món ăn');
+  });
+
+  it('bấm quay lại khi đang quay → dừng quay, không hiện kết quả sau đó', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    act(() => void window.dispatchEvent(new PopStateEvent('popstate')));
+    finishSpin();
+    expect(screen.queryByRole('region', { name: 'Kết quả' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Quay' })).not.toHaveAttribute('aria-disabled');
   });
 });

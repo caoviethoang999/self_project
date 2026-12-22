@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { INGREDIENT_BY_ID } from '../data/ingredients';
 import type { Dish } from '../data/types';
 import { ResultCard } from './ResultCard';
@@ -63,5 +64,38 @@ describe('ResultCard', () => {
   it('không dùng tủ lạnh → không lặp lại nguyên liệu chính phía trên công thức', () => {
     show(BASE);
     expect(screen.queryByRole('list', { name: 'Nguyên liệu chính' })).toBeNull();
+  });
+
+  describe('gửi món', () => {
+    const link = `${window.location.origin}${import.meta.env.BASE_URL}?mon=ga-kho-gung`;
+    afterEach(() => {
+      Reflect.deleteProperty(navigator, 'share');
+      vi.restoreAllMocks();
+    });
+
+    it('máy có bảng chia sẻ → mở bảng đó với tên và link món', async () => {
+      const user = userEvent.setup();
+      const share = vi.fn().mockResolvedValue(undefined);
+      Object.defineProperty(navigator, 'share', { value: share, configurable: true });
+      show(BASE);
+      await user.click(screen.getByRole('button', { name: 'Gửi món này' }));
+      expect(share).toHaveBeenCalledWith({ title: 'Gà kho gừng', url: link });
+    });
+
+    it('không có bảng chia sẻ → chép link và báo đã chép', async () => {
+      const user = userEvent.setup();
+      show(BASE);
+      await user.click(screen.getByRole('button', { name: 'Gửi món này' }));
+      expect(await screen.findByText('Đã chép link món này.')).toBeInTheDocument();
+      expect(await navigator.clipboard.readText()).toBe(link);
+    });
+
+    it('không chép được → hiện link để tự chép', async () => {
+      const user = userEvent.setup();
+      show(BASE);
+      vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
+      await user.click(screen.getByRole('button', { name: 'Gửi món này' }));
+      expect(await screen.findByText(link)).toBeInTheDocument();
+    });
   });
 });

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
 import { DISHES, DISH_BY_ID } from './data/dishes';
 import { INGREDIENTS, INGREDIENT_BY_ID } from './data/ingredients';
+import { clearDish, dishIdFromUrl, pushDish } from './logic/dishLink';
 import { filterDishes, matchDish, type Filters as FiltersValue, type Match } from './logic/filter';
 import { addHistory, loadState, safeStorage, saveState, type HistoryEntry } from './logic/storage';
 import { pickWheelSet, spin } from './logic/wheel';
@@ -17,6 +18,14 @@ import { SPIN_MS, Wheel } from './components/Wheel';
 const INGREDIENT_IDS = new Set(INGREDIENTS.map((x) => x.id));
 const DISH_IDS = new Set(DISHES.map((d) => d.id));
 
+const APP_TITLE = 'Vòng quay món ăn';
+
+/** Món mà địa chỉ đang trỏ tới, so với tủ lạnh hiện tại. */
+const matchFromUrl = (fridge: string[]): Match | null => {
+  const dish = DISH_BY_ID.get(dishIdFromUrl() ?? '');
+  return dish ? matchDish(dish, INGREDIENT_BY_ID, fridge) : null;
+};
+
 const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,7 +37,8 @@ export default function App() {
   const [shuffle, setShuffle] = useState(0);
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
-  const [result, setResult] = useState<Match | null>(null);
+  const [result, setResult] = useState<Match | null>(() => matchFromUrl(initial.filters.fridge));
+  const [badLink, setBadLink] = useState(() => dishIdFromUrl() !== null && !result);
   /** Bộ món đang quay: giữ cố định đến khi dừng, kể cả khi bộ lọc đổi giữa chừng. */
   const [frozenSet, setFrozenSet] = useState<Match[] | null>(null);
   /** Đồ vừa bị xoá hết khỏi tủ lạnh, giữ lại để hoàn tác. */
@@ -42,6 +52,26 @@ export default function App() {
 
   useEffect(() => saveState(storage, { filters, history }), [storage, filters, history]);
   useEffect(() => () => window.clearTimeout(fallback.current), []);
+
+  useEffect(() => {
+    if (badLink) clearDish();
+  }, [badLink]);
+
+  useEffect(() => {
+    document.title = result ? `${result.dish.name} | ${APP_TITLE}` : APP_TITLE;
+  }, [result]);
+
+  useEffect(() => {
+    const onPop = () => {
+      window.clearTimeout(fallback.current);
+      pending.current = null;
+      setSpinning(false);
+      setFrozenSet(null);
+      setResult(matchFromUrl(filters.fridge));
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [filters.fridge]);
 
   useEffect(() => {
     if (!result) return;
@@ -62,6 +92,7 @@ export default function App() {
     setSpinning(false);
     setFrozenSet(null);
     setResult(m);
+    pushDish(m.dish.id);
     setHistory((h) => addHistory(h, m.dish.id, Date.now()));
   }, []);
 
@@ -72,7 +103,10 @@ export default function App() {
 
   const openFromHistory = (id: string) => {
     const dish = DISH_BY_ID.get(id);
-    if (dish && !pending.current) setResult(matchDish(dish, INGREDIENT_BY_ID, filters.fridge));
+    if (!dish || pending.current) return;
+    setBadLink(false);
+    setResult(matchDish(dish, INGREDIENT_BY_ID, filters.fridge));
+    pushDish(id);
   };
 
   const startSpin = () => {
@@ -81,6 +115,7 @@ export default function App() {
     pending.current = wheelSet[r.index];
     setFrozenSet(wheelSet);
     spinBtnRef.current?.focus();
+    setBadLink(false);
     setResult(null);
     setSpinning(true);
     setRotation(r.rotation);
@@ -95,6 +130,11 @@ export default function App() {
           {filters.fridge.length > 0 ? `${matches.length} món hợp với tủ lạnh của bạn` : `${matches.length} món để chọn`}
           {matches.length > wheelSet.length && `, vòng quay đang bày ${wheelSet.length}`}
         </p>
+        {badLink && (
+          <p className="bad-link" role="status">
+            Không tìm thấy món trong link này. Bạn quay một món khác nhé.
+          </p>
+        )}
       </header>
 
       <main className="layout">
@@ -149,13 +189,13 @@ export default function App() {
         </div>
 
         <aside className="controls">
-          <CategoryPicker value={filters} onChange={changeFilters} />
           <FridgePicker
             ingredients={INGREDIENTS}
             selected={filters.fridge}
             cleared={clearedFridge}
             onChange={(fridge) => changeFilters({ ...filters, fridge })}
           />
+          <CategoryPicker value={filters} onChange={changeFilters} />
           <Filters value={filters} onChange={changeFilters} />
           <History entries={history} dishes={DISH_BY_ID} disabled={spinning} onOpen={openFromHistory} />
           <JumpToSpin count={matches.length} spinning={spinning} watch={stageRef} onSpin={startSpin} />

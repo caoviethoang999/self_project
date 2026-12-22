@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { countryLabel } from '../data/categories';
 import type { Ingredient } from '../data/types';
 import type { Match } from '../logic/filter';
+import { ShareDish } from './ShareDish';
 
 interface Props {
   match: Match;
@@ -120,6 +121,7 @@ export function ResultCard({ match, byId, onRespin }: Props) {
         <a className="btn-secondary" href={`https://www.youtube.com/results?search_query=${q}`} target="_blank" rel="noopener noreferrer">
           Xem cách làm trên YouTube
         </a>
+        <ShareDish key={dish.id} id={dish.id} name={dish.name} />
         <button type="button" className="btn-primary" onClick={onRespin}>
           Quay món khác
         </button>
