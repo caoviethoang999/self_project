@@ -129,6 +129,7 @@ export const INGREDIENTS: Ingredient[] = [
     ['dau-ga', 'Đậu gà', ['chickpea']],
     ['dau-lang', 'Đậu lăng', ['lentil']],
     ['dau-den', 'Đậu đen'],
+    ['dau-nanh', 'Đậu nành', ['đậu tương']],
     ['dau-do', 'Đậu đỏ', ['đậu tây']],
     ['hat-dieu', 'Hạt điều'],
     ['hanh-nhan', 'Hạnh nhân'],
