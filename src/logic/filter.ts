@@ -3,6 +3,7 @@ import type { Dish, Ingredient } from '../data/types';
 
 export type MaxMissing = 0 | 1 | 2;
 export type MaxMinutes = 15 | 30 | 60 | null;
+export type DifficultyFilter = Dish['difficulty'] | null;
 export type KindFilter = 'food' | 'savory' | 'sweet' | 'drink' | 'all';
 
 export interface Filters {
@@ -10,12 +11,13 @@ export interface Filters {
   maxMissing: MaxMissing;
   maxMinutes: MaxMinutes;
   kind: KindFilter;
+  difficulty: DifficultyFilter;
   /** chọn nhiều thì lấy món có ít nhất một thứ */
   mains: MainId[];
   countries: string[];
 }
 
-export const DEFAULT_FILTERS: Filters = { fridge: [], maxMissing: 2, maxMinutes: null, kind: 'all', mains: [], countries: [] };
+export const DEFAULT_FILTERS: Filters = { fridge: [], maxMissing: 2, maxMinutes: null, kind: 'all', difficulty: null, mains: [], countries: [] };
 
 export interface Match {
   dish: Dish;
@@ -63,6 +65,7 @@ export function filterDishes(dishes: Dish[], byId: Map<string, Ingredient>, f: F
   for (const dish of dishes) {
     if (!matchesKind(dish, f.kind)) continue;
     if (f.countries.length > 0 && !f.countries.includes(countryOf(dish))) continue;
+    if (f.difficulty !== null && dish.difficulty !== f.difficulty) continue;
     if (f.maxMinutes !== null && dish.minutes > f.maxMinutes) continue;
 
     if (f.mains.length > 0) {

@@ -29,9 +29,9 @@ describe('loadState', () => {
   });
 
   it('trường sai kiểu → lấy mặc định cho trường đó, giữ trường đúng', () => {
-    s.setItem(STORAGE_KEY, JSON.stringify({ filters: { fridge: ['ga'], maxMissing: 5, maxMinutes: 30, kind: 'x' }, history: 'x' }));
+    s.setItem(STORAGE_KEY, JSON.stringify({ filters: { fridge: ['ga'], maxMissing: 5, maxMinutes: 30, kind: 'x', difficulty: 9 }, history: 'x' }));
     expect(loadState(s, ING, DISH)).toEqual({
-      filters: { fridge: ['ga'], maxMissing: 2, maxMinutes: 30, kind: 'all', mains: [], countries: [] },
+      filters: { fridge: ['ga'], maxMissing: 2, maxMinutes: 30, kind: 'all', difficulty: null, mains: [], countries: [] },
       history: [],
     });
   });
@@ -61,7 +61,7 @@ describe('món bị xoá khỏi dữ liệu', () => {
 
 describe('saveState', () => {
   it('lưu rồi đọc lại đúng', () => {
-    const st: SavedState = { filters: { fridge: ['trung'], maxMissing: 1, maxMinutes: 15, kind: 'sweet', mains: ['ga'], countries: ['viet', 'mexico'] }, history: [{ dishId: 'com', at: 5 }] };
+    const st: SavedState = { filters: { fridge: ['trung'], maxMissing: 1, maxMinutes: 15, kind: 'sweet', difficulty: 3, mains: ['ga'], countries: ['viet', 'mexico'] }, history: [{ dishId: 'com', at: 5 }] };
     saveState(s, st);
     expect(loadState(s, ING, DISH)).toEqual(st);
   });

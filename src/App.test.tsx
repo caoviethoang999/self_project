@@ -245,4 +245,22 @@ describe('App', () => {
     expect(screen.queryByRole('region', { name: 'Kết quả' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Quay' })).not.toHaveAttribute('aria-disabled');
   });
+
+  it('chọn độ khó → quay ra đúng mức, mở lại vẫn nhớ; hết món thì gợi ý bỏ độ khó', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+    const level = () => within(screen.getByRole('group', { name: 'Độ khó' }));
+    await user.click(level().getByRole('button', { name: 'Khó' }));
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    finishSpin();
+    expect(within(screen.getByRole('region', { name: 'Kết quả' })).getByText('Khó làm')).toBeInTheDocument();
+    unmount();
+    window.history.replaceState(null, '', '/self_project/');
+    render(<App />);
+    expect(level().getByRole('button', { name: 'Khó' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: '15 phút' }));
+    expect(slices()).toHaveLength(0);
+    await user.click(screen.getByRole('button', { name: 'Bỏ giới hạn độ khó' }));
+    expect(slices().length).toBeGreaterThan(0);
+  });
 });

@@ -1,4 +1,4 @@
-import type { Filters as F, MaxMinutes, MaxMissing } from '../logic/filter';
+import type { DifficultyFilter, Filters as F, MaxMinutes, MaxMissing } from '../logic/filter';
 import { Segmented } from './Segmented';
 
 interface Props {
@@ -14,6 +14,12 @@ export function Filters({ value, onChange }: Props) {
         options={[[15, '15 phút'], [30, '30 phút'], [60, '1 giờ'], [null, 'Bao lâu cũng được']]}
         value={value.maxMinutes}
         onPick={(maxMinutes) => onChange({ ...value, maxMinutes })}
+      />
+      <Segmented<DifficultyFilter>
+        label="Độ khó"
+        options={[[1, 'Dễ'], [2, 'Vừa'], [3, 'Khó'], [null, 'Mức nào cũng được']]}
+        value={value.difficulty}
+        onPick={(difficulty) => onChange({ ...value, difficulty })}
       />
       <Segmented<MaxMissing>
         label="Đi chợ thêm"

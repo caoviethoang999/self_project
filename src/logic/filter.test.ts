@@ -30,7 +30,7 @@ const f = (over: Partial<Filters>): Filters => ({ ...DEFAULT_FILTERS, ...over })
 
 describe('filterDishes', () => {
   it('mặc định: tủ lạnh trống, thiếu 2, mọi thời gian, mọi loại', () => {
-    expect(DEFAULT_FILTERS).toEqual({ fridge: [], maxMissing: 2, maxMinutes: null, kind: 'all', mains: [], countries: [] });
+    expect(DEFAULT_FILTERS).toEqual({ fridge: [], maxMissing: 2, maxMinutes: null, kind: 'all', difficulty: null, mains: [], countries: [] });
   });
 
   it('tủ lạnh trống → giữ mọi món, missing là các nguyên liệu không-staple', () => {
@@ -97,6 +97,16 @@ describe('lọc theo loại món', () => {
     const heo = ids({ mains: ['heo'] });
     const both = ids({ mains: ['ga', 'heo'] });
     expect(both).toEqual(new Set([...ga.map((d) => d.id), ...heo]));
+  });
+
+  it('độ khó: chọn mức nào chỉ ra món mức đó; ba mức cộng lại đủ mọi món', () => {
+    const sizes = ([1, 2, 3] as const).map((difficulty) => {
+      const got = real({ difficulty });
+      expect(got.every((d) => d.difficulty === difficulty)).toBe(true);
+      return got.length;
+    });
+    expect(sizes.every((n) => n >= 12)).toBe(true);
+    expect(sizes[0] + sizes[1] + sizes[2]).toBe(DISHES.length);
   });
 
   it('thịt xay được xếp theo đúng loại thịt', () => {

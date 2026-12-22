@@ -37,6 +37,7 @@ export function loadState(storage: Storage, validIngredientIds: Set<string>, val
     maxMissing: oneOf(f.maxMissing, [0, 1, 2] as const, DEFAULT_FILTERS.maxMissing),
     maxMinutes: oneOf(f.maxMinutes, [15, 30, 60, null] as const, DEFAULT_FILTERS.maxMinutes),
     kind: oneOf(f.kind, ['food', 'savory', 'sweet', 'drink', 'all'] as const, DEFAULT_FILTERS.kind),
+    difficulty: oneOf(f.difficulty, [1, 2, 3, null] as const, DEFAULT_FILTERS.difficulty),
     mains: knownIds(f.mains, MAINS),
     countries: knownIds(f.countries, COUNTRIES),
   };
