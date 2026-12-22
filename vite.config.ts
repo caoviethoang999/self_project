@@ -6,6 +6,21 @@ import { IMAGE_CACHE } from './src/pwa/runtimeCaching';
 
 export default defineConfig({
   base: '/self_project/',
+  build: {
+    rolldownOptions: {
+      output: {
+        // Mỗi nhóm món một file: workbox bỏ qua file quá 2 MB nên gộp chung sẽ mất chế độ offline.
+        codeSplitting: {
+          groups: [
+            {
+              test: /src[\\/]data[\\/]dishes[\\/](?!index)/,
+              name: (id) => `mon-${/([\w-]+)\.ts$/.exec(id)?.[1] ?? 'khac'}`,
+            },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({
