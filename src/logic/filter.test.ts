@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Dish, Ingredient } from '../data/types';
+import { MAINS } from '../data/categories';
+import { DISHES } from '../data/dishes';
+import { INGREDIENT_BY_ID } from '../data/ingredients';
 import { DEFAULT_FILTERS, filterDishes, type Filters } from './filter';
 
 const ING: Ingredient[] = [
@@ -27,7 +30,7 @@ const f = (over: Partial<Filters>): Filters => ({ ...DEFAULT_FILTERS, ...over })
 
 describe('filterDishes', () => {
   it('mặc định: tủ lạnh trống, thiếu 2, mọi thời gian, mọi loại', () => {
-    expect(DEFAULT_FILTERS).toEqual({ fridge: [], maxMissing: 2, maxMinutes: null, kind: 'all' });
+    expect(DEFAULT_FILTERS).toEqual({ fridge: [], maxMissing: 2, maxMinutes: null, kind: 'all', mains: [], countries: [] });
   });
 
   it('tủ lạnh trống → giữ mọi món, missing là các nguyên liệu không-staple', () => {
@@ -70,5 +73,82 @@ describe('filterDishes', () => {
   it('id lạ trong tủ lạnh bị bỏ qua, không ném lỗi', () => {
     const r = filterDishes([TRUNG], BY_ID, f({ fridge: ['khong-ton-tai', 'trung'] }));
     expect(r).toEqual([{ dish: TRUNG, have: ['trung'], missing: [] }]);
+  });
+});
+
+describe('lọc theo loại món', () => {
+  const real = (over: Partial<Filters>) => filterDishes(DISHES, INGREDIENT_BY_ID, f(over)).map((m) => m.dish);
+  const ids = (over: Partial<Filters>) => new Set(real(over).map((d) => d.id));
+
+  it('món mặn và món ngọt không trùng nhau, cộng lại đúng bằng món ăn, không có đồ uống', () => {
+    const savory = ids({ kind: 'savory' });
+    const sweet = ids({ kind: 'sweet' });
+    expect([...savory].filter((id) => sweet.has(id))).toEqual([]);
+    expect(savory.size + sweet.size).toBe(ids({ kind: 'food' }).size);
+    expect(sweet.has('tiramisu')).toBe(true);
+    expect(sweet.has('granola')).toBe(true);
+    expect(savory.has('canh-ca-chua-trung')).toBe(true);
+  });
+
+  it('chọn thịt gà → mọi món đều có gà; chọn thêm thịt heo → lấy món có gà HOẶC heo', () => {
+    const ga = real({ mains: ['ga'] });
+    expect(ga.length).toBeGreaterThan(50);
+    for (const d of ga) expect(d.recipe!.items.some((i) => /gà/i.test(i.name) || i.ingredientId === 'dui-ga'), d.id).toBe(true);
+    const heo = ids({ mains: ['heo'] });
+    const both = ids({ mains: ['ga', 'heo'] });
+    expect(both).toEqual(new Set([...ga.map((d) => d.id), ...heo]));
+  });
+
+  it('thịt xay được xếp theo đúng loại thịt', () => {
+    expect(ids({ mains: ['heo'] }).has('bun-cha')).toBe(true);
+    expect(ids({ mains: ['bo'] }).has('taco-salad')).toBe(true);
+    expect(ids({ mains: ['heo'] }).has('taco-salad')).toBe(false);
+    const mixed = 'hambagu';
+    expect(ids({ mains: ['bo'] }).has(mixed) && ids({ mains: ['heo'] }).has(mixed)).toBe(true);
+  });
+
+  it('mỗi nhóm nguyên liệu chính có ít nhất 5 món', () => {
+    expect(MAINS.filter((m) => real({ mains: [m.id] }).length < 5).map((m) => m.id)).toEqual([]);
+  });
+
+  it('nhóm trứng không lẫn bánh ngọt', () => {
+    expect(real({ mains: ['trung'] }).filter((d) => d.kind === 'trang-mieng').map((d) => d.id)).toEqual([]);
+  });
+
+  it('quốc gia: chọn nhiều nước thì gộp lại, kết hợp với thịt gà và thời gian', () => {
+    const mx = ids({ countries: ['mexico'] });
+    const vn = ids({ countries: ['viet'] });
+    expect(mx.has('guacamole')).toBe(true);
+    expect(mx.has('ceviche')).toBe(false);
+    expect(ids({ countries: ['mexico', 'viet'] }).size).toBe(mx.size + vn.size);
+    for (const d of real({ countries: ['viet'], mains: ['ga'], maxMinutes: 60 })) {
+      expect(d.cuisine).toBe('viet');
+      expect(d.minutes).toBeLessThanOrEqual(60);
+    }
+  });
+});
+
+describe('nguyên liệu chi tiết', () => {
+  const FAMILY: Ingredient[] = [
+    { id: 'ga', name: 'Gà', group: 'thit' },
+    { id: 'uc-ga', name: 'Ức gà', group: 'thit', parents: ['ga'] },
+    { id: 'dui-ga', name: 'Đùi gà', group: 'thit', parents: ['ga'] },
+    { id: 'xay', name: 'Thịt xay', group: 'thit' },
+    { id: 'ga-xay', name: 'Gà xay', group: 'thit', parents: ['xay', 'ga'] },
+  ];
+  const by = new Map(FAMILY.map((i) => [i.id, i]));
+  const match = (need: string, fridge: string) => filterDishes([dish('d', [need])], by, f({ fridge: [fridge], maxMissing: 0 })).length === 1;
+
+  it('có "Gà" thì làm được món cần ức gà hoặc gà xay', () => {
+    expect(match('uc-ga', 'ga')).toBe(true);
+    expect(match('ga-xay', 'ga')).toBe(true);
+  });
+  it('có "Ức gà" thì làm được món chỉ ghi chung là gà, nhưng không thay cho đùi gà', () => {
+    expect(match('ga', 'uc-ga')).toBe(true);
+    expect(match('dui-ga', 'uc-ga')).toBe(false);
+  });
+  it('gà xay dùng được cho món cần thịt xay, không dùng cho món cần gà miếng', () => {
+    expect(match('xay', 'ga-xay')).toBe(true);
+    expect(match('ga', 'ga-xay')).toBe(false);
   });
 });

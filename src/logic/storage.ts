@@ -1,3 +1,4 @@
+import { COUNTRIES, MAINS } from '../data/categories';
 import { DEFAULT_FILTERS, type Filters } from './filter';
 
 export const STORAGE_KEY = 'food-roulette:v1';
@@ -16,6 +17,9 @@ export interface SavedState {
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const oneOf = <T>(v: unknown, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback);
 
+const knownIds = <T extends string>(v: unknown, allowed: readonly { id: T }[]): T[] =>
+  Array.isArray(v) ? allowed.map((x) => x.id).filter((id) => v.includes(id)) : [];
+
 export function loadState(storage: Storage, validIngredientIds: Set<string>, validDishIds: Set<string>): SavedState {
   let raw: unknown;
   try {
@@ -32,7 +36,9 @@ export function loadState(storage: Storage, validIngredientIds: Set<string>, val
       : DEFAULT_FILTERS.fridge,
     maxMissing: oneOf(f.maxMissing, [0, 1, 2] as const, DEFAULT_FILTERS.maxMissing),
     maxMinutes: oneOf(f.maxMinutes, [15, 30, 60, null] as const, DEFAULT_FILTERS.maxMinutes),
-    kind: oneOf(f.kind, ['food', 'drink', 'all'] as const, DEFAULT_FILTERS.kind),
+    kind: oneOf(f.kind, ['food', 'savory', 'sweet', 'drink', 'all'] as const, DEFAULT_FILTERS.kind),
+    mains: knownIds(f.mains, MAINS),
+    countries: knownIds(f.countries, COUNTRIES),
   };
 
   const history = Array.isArray(root.history)

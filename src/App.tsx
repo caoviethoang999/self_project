@@ -5,6 +5,7 @@ import { INGREDIENTS, INGREDIENT_BY_ID } from './data/ingredients';
 import { filterDishes, type Filters as FiltersValue, type Match } from './logic/filter';
 import { addHistory, loadState, safeStorage, saveState, type HistoryEntry } from './logic/storage';
 import { pickWheelSet, spin } from './logic/wheel';
+import { CategoryPicker } from './components/CategoryPicker';
 import { EmptyState } from './components/EmptyState';
 import { Filters } from './components/Filters';
 import { FridgePicker } from './components/FridgePicker';
@@ -125,6 +126,7 @@ export default function App() {
         </div>
 
         <aside className="controls">
+          <CategoryPicker value={filters} onChange={setFilters} />
           <FridgePicker ingredients={INGREDIENTS} selected={filters.fridge} onChange={(fridge) => setFilters((f) => ({ ...f, fridge }))} />
           <Filters value={filters} onChange={setFilters} />
           <History entries={history} dishes={DISH_BY_ID} />

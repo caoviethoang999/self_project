@@ -120,6 +120,35 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Quay' })).toHaveFocus();
   });
 
+  it('quay theo loại: chọn Mexico và thịt gà → kết quả là món gà Mexico, mở lại vẫn nhớ', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+    const panel = () => within(screen.getByRole('region', { name: 'Quay theo loại' }));
+    await user.click(panel().getByRole('button', { name: 'Thịt gà' }));
+    await user.click(panel().getByRole('button', { name: /Thêm quốc gia/ }));
+    await user.click(panel().getByRole('button', { name: 'Mexico' }));
+    await user.click(screen.getByRole('button', { name: 'Quay' }));
+    finishSpin();
+    const card = screen.getByRole('region', { name: 'Kết quả' });
+    expect(within(card).getByText('Mexico')).toBeInTheDocument();
+    unmount();
+    render(<App />);
+    expect(panel().getByRole('button', { name: 'Mexico' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(panel().getByRole('button', { name: 'Bỏ chọn' }));
+    expect(panel().getByRole('button', { name: 'Thịt gà' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('loại món không có kết quả → gợi ý bỏ chọn nguyên liệu chính hoặc quốc gia', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const panel = within(screen.getByRole('region', { name: 'Quay theo loại' }));
+    await user.click(panel.getByRole('button', { name: 'Món ngọt' }));
+    await user.click(panel.getByRole('button', { name: 'Thịt bò' }));
+    expect(slices()).toHaveLength(0);
+    await user.click(screen.getByRole('button', { name: 'Bỏ chọn nguyên liệu chính' }));
+    expect(slices().length).toBeGreaterThan(0);
+  });
+
   it('trình duyệt chặn bộ nhớ → app vẫn mở được', () => {
     vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
       throw new DOMException('blocked', 'SecurityError');

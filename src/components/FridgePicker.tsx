@@ -36,7 +36,7 @@ export function FridgePicker({ ingredients, selected, onChange }: Props) {
           </button>
         )}
       </div>
-      <p className="hint">Chọn đồ đang có. Muối, đường, nước mắm, dầu ăn, tỏi, hành tím coi như nhà nào cũng có.</p>
+      <p className="hint">Chọn đồ đang có. Muối, đường, nước mắm, dầu ăn, tỏi, hành tím, bột nở coi như nhà nào cũng có. Chọn “Thịt gà” là tính cả ức, đùi, cánh.</p>
 
       <div className="chips selected" data-testid="fridge-selected">
         {selected.length === 0 ? (

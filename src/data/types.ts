@@ -15,6 +15,11 @@ export interface Ingredient {
   group: IngredientGroup;
   staple?: boolean;
   aliases?: string[];
+  /**
+   * Nguyên liệu chung chứa thứ này: có "Thịt gà" thì coi như có "Ức gà".
+   * Chiều ngược lại (có ức gà → làm được món ghi chung) chỉ áp dụng cho nguyên liệu đầu danh sách.
+   */
+  parents?: string[];
 }
 
 export type Cuisine = 'viet' | 'trung' | 'nhat' | 'han' | 'thai' | 'a-khac' | 'y' | 'phap' | 'my' | 'au-khac' | 'an-do' | 'trung-dong' | 'chau-phi' | 'my-latin' | 'uc';

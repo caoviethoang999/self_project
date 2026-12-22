@@ -31,7 +31,7 @@ describe('loadState', () => {
   it('trường sai kiểu → lấy mặc định cho trường đó, giữ trường đúng', () => {
     s.setItem(STORAGE_KEY, JSON.stringify({ filters: { fridge: ['ga'], maxMissing: 5, maxMinutes: 30, kind: 'x' }, history: 'x' }));
     expect(loadState(s, ING, DISH)).toEqual({
-      filters: { fridge: ['ga'], maxMissing: 2, maxMinutes: 30, kind: 'all' },
+      filters: { fridge: ['ga'], maxMissing: 2, maxMinutes: 30, kind: 'all', mains: [], countries: [] },
       history: [],
     });
   });
@@ -45,6 +45,13 @@ describe('loadState', () => {
   });
 });
 
+describe('loại món đã lưu', () => {
+  it('giá trị lạ trong loại món và quốc gia bị bỏ qua', () => {
+    s.setItem(STORAGE_KEY, JSON.stringify({ filters: { ...DEFAULT_FILTERS, mains: ['ga', 'x', 1], countries: ['viet', 'x', 'viet'] } }));
+    expect(loadState(s, ING, DISH).filters).toEqual({ ...DEFAULT_FILTERS, mains: ['ga'], countries: ['viet'] });
+  });
+});
+
 describe('món bị xoá khỏi dữ liệu', () => {
   it('lịch sử chứa id món đã bị xoá bị bỏ qua', () => {
     s.setItem(STORAGE_KEY, JSON.stringify({ filters: DEFAULT_FILTERS, history: [{ dishId: 'goulash', at: 1 }, { dishId: 'com', at: 2 }] }));
@@ -54,7 +61,7 @@ describe('món bị xoá khỏi dữ liệu', () => {
 
 describe('saveState', () => {
   it('lưu rồi đọc lại đúng', () => {
-    const st: SavedState = { filters: { fridge: ['trung'], maxMissing: 1, maxMinutes: 15, kind: 'food' }, history: [{ dishId: 'com', at: 5 }] };
+    const st: SavedState = { filters: { fridge: ['trung'], maxMissing: 1, maxMinutes: 15, kind: 'sweet', mains: ['ga'], countries: ['viet', 'mexico'] }, history: [{ dishId: 'com', at: 5 }] };
     saveState(s, st);
     expect(loadState(s, ING, DISH)).toEqual(st);
   });

@@ -3,6 +3,7 @@ import { INGREDIENTS, INGREDIENT_BY_ID } from './ingredients';
 import { DISHES } from './dishes';
 import { DRINKS } from './dishes/do-uong';
 import { needsDonenessNote } from './safety';
+import { COUNTRIES, COUNTRY_OF_DISH, countryOf } from './categories';
 import { CUISINE_LABEL, type Cuisine, type Recipe } from './types';
 
 const STAPLE_IDS = ['muoi', 'duong', 'tieu', 'nuoc-mam', 'nuoc-tuong', 'dau-an', 'toi', 'hanh-tim', 'nuoc'];
@@ -49,6 +50,33 @@ describe('dữ liệu', () => {
     const drinkIds = new Set(DRINKS.map((d) => d.id));
     const bad = DISHES.filter((d) => (d.kind === 'do-uong') !== drinkIds.has(d.id)).map((d) => d.id);
     expect(bad).toEqual([]);
+  });
+
+  it('mỗi nguyên liệu trong tủ lạnh dùng được cho ít nhất một món', () => {
+    const used = new Set(DISHES.flatMap((d) => d.ingredients));
+    const parents = new Set(INGREDIENTS.flatMap((x) => x.parents ?? []));
+    expect(INGREDIENTS.filter((x) => !x.staple && !used.has(x.id) && !parents.has(x.id)).map((x) => x.id)).toEqual([]);
+  });
+
+  it('nguyên liệu cha tồn tại, tên nguyên liệu không trùng', () => {
+    expect(INGREDIENTS.flatMap((x) => x.parents ?? []).filter((id) => !INGREDIENT_BY_ID.has(id))).toEqual([]);
+    const names = INGREDIENTS.map((x) => x.name.toLowerCase());
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+  });
+
+  it('bảng quốc gia chỉ trỏ tới món có thật, mỗi quốc gia có từ 2 món', () => {
+    const ids = new Set(DISHES.map((d) => d.id));
+    expect(Object.keys(COUNTRY_OF_DISH).filter((id) => !ids.has(id))).toEqual([]);
+    expect(COUNTRIES.filter((c) => DISHES.filter((d) => countryOf(d) === c.id).length < 2).map((c) => c.id)).toEqual([]);
+    const known = new Set(COUNTRIES.map((c) => c.id));
+    expect(DISHES.filter((d) => !known.has(countryOf(d))).map((d) => d.id)).toEqual([]);
+  });
+
+  it('nguyên liệu được chia nhỏ theo tên trong công thức', () => {
+    const canh = DISHES.filter((d) => d.ingredients.includes('canh-ga'));
+    expect(canh.length).toBeGreaterThan(3);
+    for (const id of ['peach-cobbler', 'sinh-to-dao', 'tra-dao-cam-sa']) expect(DISHES.find((d) => d.id === id)!.ingredients, id).toContain('dao');
+    expect(DISHES.find((d) => d.id === 'tiramisu')!.ingredients).toContain('mascarpone');
   });
 
   it('đủ 9 nguyên liệu luôn có sẵn', () => {

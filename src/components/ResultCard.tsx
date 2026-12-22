@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CUISINE_LABEL, type Ingredient } from '../data/types';
+import { countryLabel } from '../data/categories';
+import type { Ingredient } from '../data/types';
 import type { Match } from '../logic/filter';
 
 interface Props {
@@ -49,7 +50,7 @@ export function ResultCard({ match, byId, onRespin }: Props) {
         <div>
           <h2 id="result-title" tabIndex={-1}>{dish.name}</h2>
           <p className="facts">
-            <span>{CUISINE_LABEL[dish.cuisine]}</span>
+            <span>{countryLabel(dish)}</span>
             <span>{dish.minutes} phút</span>
             <span>{DIFFICULTY[dish.difficulty]}</span>
           </p>
