@@ -140,6 +140,18 @@ describe('dữ liệu', () => {
     expect(bad).toEqual([]);
   });
 
+  it('không có hai món dùng chung một công thức nguồn', () => {
+    const seen = new Map<string, string>();
+    const clashes: string[] = [];
+    for (const d of DISHES) {
+      const url = d.recipe?.source?.url;
+      if (!url) continue;
+      if (seen.has(url)) clashes.push(`${seen.get(url)} = ${d.id}`);
+      seen.set(url, d.id);
+    }
+    expect(clashes).toEqual([]);
+  });
+
   it(`có ít nhất ${MIN_SOURCED} món`, () => {
     expect(DISHES.length).toBeGreaterThanOrEqual(MIN_SOURCED);
   });
