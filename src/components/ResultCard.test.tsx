@@ -59,4 +59,9 @@ describe('ResultCard', () => {
     expect(within(refs).getByRole('link', { name: 'Cooky' })).toHaveAttribute('href', 'https://www.cooky.vn/ga-kho-gung');
     expect(within(refs).getByRole('link', { name: 'VnExpress' })).toHaveAttribute('rel', 'noopener noreferrer');
   });
+
+  it('không dùng tủ lạnh → không lặp lại nguyên liệu chính phía trên công thức', () => {
+    show(BASE);
+    expect(screen.queryByRole('list', { name: 'Nguyên liệu chính' })).toBeNull();
+  });
 });

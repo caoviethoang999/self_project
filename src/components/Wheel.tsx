@@ -21,6 +21,9 @@ const point = (deg: number, r: number) => {
 
 const short = (s: string, max: number) => (s.length > max ? s.slice(0, max - 1) + '…' : s);
 
+/** Ba màu xen kẽ; ô cuối không được trùng màu với ô đầu nằm cạnh nó. */
+const sliceColor = (i: number, n: number) => (n > 1 && n % 3 === 1 && i === n - 1 ? 1 : i % 3);
+
 /** Đĩa men lam: ô i chiếm [i*w, (i+1)*w) tính từ đỉnh theo chiều kim đồng hồ. */
 export function Wheel({ labels, rotation, spinning, onSpinEnd }: Props) {
   const n = labels.length;
@@ -55,12 +58,12 @@ export function Wheel({ labels, rotation, spinning, onSpinEnd }: Props) {
               })()
             );
           return (
-            <g key={i} data-testid="wheel-slice" className={`slice slice-${i % 3}`}>
+            <g key={i} data-testid="wheel-slice" className={`slice slice-${sliceColor(i, n)}`}>
               {shape}
               <text
                 x={tx}
                 y={ty}
-                transform={n === 1 ? undefined : `rotate(${mid - 90} ${tx} ${ty})`}
+                transform={n === 1 ? (spinning ? undefined : `rotate(${-rotation} ${C} ${C})`) : `rotate(${mid - 90} ${tx} ${ty})`}
                 textAnchor={n === 1 ? 'middle' : 'start'}
                 dominantBaseline="middle"
                 className="slice-label"

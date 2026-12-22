@@ -9,7 +9,7 @@ interface Props {
   onRespin(): void;
 }
 
-const DIFFICULTY = { 1: 'Dễ', 2: 'Vừa', 3: 'Khó' } as const;
+const DIFFICULTY = { 1: 'Dễ làm', 2: 'Độ khó vừa', 3: 'Khó làm' } as const;
 
 export function ResultCard({ match, byId, onRespin }: Props) {
   const { dish, have, missing } = match;
@@ -62,23 +62,25 @@ export function ResultCard({ match, byId, onRespin }: Props) {
       {usedFridge && missing.length > 0 && <p className="shopping">Cần mua thêm: {missing.map(name).join(', ')}</p>}
       {usedFridge && missing.length === 0 && <p className="shopping ok">Đủ nguyên liệu, nấu được ngay.</p>}
 
-      <ul className="ing-list" aria-label="Nguyên liệu chính">
-        {dish.ingredients
-          .filter((id) => !byId.get(id)?.staple)
-          .map((id) => (
-            <li key={id} className={!usedFridge ? '' : have.includes(id) ? 'have' : 'missing'}>
-              {usedFridge && <span className="visually-hidden">{have.includes(id) ? 'Có: ' : 'Thiếu: '}</span>}
-              {name(id)}
-            </li>
-          ))}
-      </ul>
+      {usedFridge && (
+        <ul className="ing-list" aria-label="Nguyên liệu chính">
+          {dish.ingredients
+            .filter((id) => !byId.get(id)?.staple)
+            .map((id) => (
+              <li key={id} className={have.includes(id) ? 'have' : 'missing'}>
+                <span className="visually-hidden">{have.includes(id) ? 'Có: ' : 'Thiếu: '}</span>
+                {name(id)}
+              </li>
+            ))}
+        </ul>
+      )}
 
       {dish.recipe && (
         <div className="recipe">
           <h3>Công thức cho {dish.recipe.servings} người</h3>
           <ul className="recipe-items">
-            {dish.recipe.items.map((it) => (
-              <li key={it.name}>
+            {dish.recipe.items.map((it, i) => (
+              <li key={i}>
                 <span>{it.name}</span>
                 <span className="amount">{it.amount}</span>
               </li>

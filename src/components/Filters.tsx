@@ -17,10 +17,11 @@ export function Filters({ value, onChange }: Props) {
       />
       <Segmented<MaxMissing>
         label="Đi chợ thêm"
-        options={[[0, 'Không thiếu gì'], [1, 'Tối đa 1 món'], [2, 'Tối đa 2 món']]}
+        options={[[0, 'Không thiếu gì'], [1, 'Tối đa 1 thứ'], [2, 'Tối đa 2 thứ']]}
         value={value.maxMissing}
         onPick={(maxMissing) => onChange({ ...value, maxMissing })}
       />
+      {value.fridge.length === 0 && <p className="hint">Chỉ tính khi bạn đã chọn đồ trong tủ lạnh.</p>}
     </section>
   );
 }

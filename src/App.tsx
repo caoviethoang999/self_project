@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
 import { DISHES, DISH_BY_ID } from './data/dishes';
 import { INGREDIENTS, INGREDIENT_BY_ID } from './data/ingredients';
-import { filterDishes, type Filters as FiltersValue, type Match } from './logic/filter';
+import { filterDishes, matchDish, type Filters as FiltersValue, type Match } from './logic/filter';
 import { addHistory, loadState, safeStorage, saveState, type HistoryEntry } from './logic/storage';
 import { pickWheelSet, spin } from './logic/wheel';
 import { CategoryPicker } from './components/CategoryPicker';
@@ -10,6 +10,7 @@ import { EmptyState } from './components/EmptyState';
 import { Filters } from './components/Filters';
 import { FridgePicker } from './components/FridgePicker';
 import { History } from './components/History';
+import { JumpToSpin } from './components/JumpToSpin';
 import { ResultCard } from './components/ResultCard';
 import { SPIN_MS, Wheel } from './components/Wheel';
 
@@ -30,8 +31,11 @@ export default function App() {
   const [result, setResult] = useState<Match | null>(null);
   /** Bộ món đang quay: giữ cố định đến khi dừng, kể cả khi bộ lọc đổi giữa chừng. */
   const [frozenSet, setFrozenSet] = useState<Match[] | null>(null);
+  /** Đồ vừa bị xoá hết khỏi tủ lạnh, giữ lại để hoàn tác. */
+  const [clearedFridge, setClearedFridge] = useState<string[]>([]);
   const spinBtnRef = useRef<HTMLButtonElement>(null);
 
+  const stageRef = useRef<HTMLDivElement>(null);
   const pending = useRef<Match | null>(null);
   const fallback = useRef<number | undefined>(undefined);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -59,8 +63,17 @@ export default function App() {
     setFrozenSet(null);
     setResult(m);
     setHistory((h) => addHistory(h, m.dish.id, Date.now()));
-
   }, []);
+
+  const changeFilters = (next: FiltersValue) => {
+    setClearedFridge(next.fridge.length === 0 && filters.fridge.length > 1 ? filters.fridge : next.fridge.length > 0 ? [] : clearedFridge);
+    setFilters(next);
+  };
+
+  const openFromHistory = (id: string) => {
+    const dish = DISH_BY_ID.get(id);
+    if (dish && !pending.current) setResult(matchDish(dish, INGREDIENT_BY_ID, filters.fridge));
+  };
 
   const startSpin = () => {
     if (pending.current || wheelSet.length === 0) return;
@@ -74,7 +87,6 @@ export default function App() {
     fallback.current = window.setTimeout(finishSpin, prefersReducedMotion() ? 50 : SPIN_MS + 500);
   };
 
-
   return (
     <div className="app">
       <header className="masthead">
@@ -86,7 +98,7 @@ export default function App() {
       </header>
 
       <main className="layout">
-        <div className="stage">
+        <div className="stage" ref={stageRef}>
           <div className="plate">
             <Wheel
               labels={wheelSet.map((m) => ({ emoji: m.dish.emoji, name: m.dish.name }))}
@@ -107,13 +119,24 @@ export default function App() {
           </div>
 
           {matches.length === 0 ? (
-            <EmptyState filters={filters} onRelax={setFilters} />
+            <EmptyState filters={filters} onRelax={changeFilters} />
           ) : (
             matches.length > wheelSet.length && (
               <button type="button" className="link-btn reshuffle" onClick={() => setShuffle((s) => s + 1)} disabled={spinning}>
                 Đổi bộ món khác
               </button>
             )
+          )}
+
+          {wheelSet.length > 0 && (
+            <details className="on-wheel">
+              <summary>Xem tên đầy đủ {wheelSet.length} món trên vòng quay</summary>
+              <ul aria-label="Món trên vòng quay">
+                {wheelSet.map((m) => (
+                  <li key={m.dish.id}>{m.dish.name}</li>
+                ))}
+              </ul>
+            </details>
           )}
 
           <p className="visually-hidden" aria-live="polite" data-testid="result-announcer">
@@ -126,10 +149,16 @@ export default function App() {
         </div>
 
         <aside className="controls">
-          <CategoryPicker value={filters} onChange={setFilters} />
-          <FridgePicker ingredients={INGREDIENTS} selected={filters.fridge} onChange={(fridge) => setFilters((f) => ({ ...f, fridge }))} />
-          <Filters value={filters} onChange={setFilters} />
-          <History entries={history} dishes={DISH_BY_ID} />
+          <CategoryPicker value={filters} onChange={changeFilters} />
+          <FridgePicker
+            ingredients={INGREDIENTS}
+            selected={filters.fridge}
+            cleared={clearedFridge}
+            onChange={(fridge) => changeFilters({ ...filters, fridge })}
+          />
+          <Filters value={filters} onChange={changeFilters} />
+          <History entries={history} dishes={DISH_BY_ID} disabled={spinning} onOpen={openFromHistory} />
+          <JumpToSpin count={matches.length} spinning={spinning} watch={stageRef} onSpin={startSpin} />
         </aside>
       </main>
     </div>

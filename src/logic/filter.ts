@@ -43,6 +43,17 @@ function expandFridge(picked: Set<string>, byId: Map<string, Ingredient>): Set<s
   return out;
 }
 
+/** So một món với đồ đã chọn trong tủ lạnh, không lọc gì. */
+export function matchDish(dish: Dish, byId: Map<string, Ingredient>, fridge: string[]): Match {
+  const picked = new Set(fridge.filter((id) => byId.has(id) && !byId.get(id)!.staple));
+  return compare(dish, byId, expandFridge(picked, byId));
+}
+
+function compare(dish: Dish, byId: Map<string, Ingredient>, fridge: Set<string>): Match {
+  const main = dish.ingredients.filter((id) => !byId.get(id)?.staple);
+  return { dish, have: main.filter((id) => fridge.has(id)), missing: main.filter((id) => !fridge.has(id)) };
+}
+
 export function filterDishes(dishes: Dish[], byId: Map<string, Ingredient>, f: Filters): Match[] {
   const picked = new Set(f.fridge.filter((id) => byId.has(id) && !byId.get(id)!.staple));
   const useFridge = picked.size > 0;
@@ -59,12 +70,9 @@ export function filterDishes(dishes: Dish[], byId: Map<string, Ingredient>, f: F
       if (!f.mains.some((m) => has.has(m))) continue;
     }
 
-    const main = dish.ingredients.filter((id) => !byId.get(id)?.staple);
-    const have = main.filter((id) => fridge.has(id));
-    const missing = main.filter((id) => !fridge.has(id));
-
-    if (useFridge && (have.length === 0 || missing.length > f.maxMissing)) continue;
-    out.push({ dish, have, missing });
+    const m = compare(dish, byId, fridge);
+    if (useFridge && (m.have.length === 0 || m.missing.length > f.maxMissing)) continue;
+    out.push(m);
   }
   return out;
 }

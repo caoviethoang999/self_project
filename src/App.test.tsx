@@ -156,4 +156,45 @@ describe('App', () => {
     render(<App />);
     expect(screen.getByRole('button', { name: 'Quay' })).toBeInTheDocument();
   });
+
+  it('xoá hết tủ lạnh lỡ tay → hoàn tác lấy lại đủ đồ', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await pickIngredient(user, 'trung', 'Trứng');
+    await pickIngredient(user, 'ca chua', 'Cà chua');
+    await user.click(screen.getByRole('button', { name: 'Xoá hết' }));
+    const shelf = () => within(screen.getByTestId('fridge-selected'));
+    expect(shelf().queryByRole('button', { name: 'Trứng' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Hoàn tác' }));
+    expect(shelf().getByRole('button', { name: 'Trứng' })).toBeInTheDocument();
+    expect(shelf().getByRole('button', { name: 'Cà chua' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Hoàn tác' })).toBeNull();
+  });
+
+  it('mở lại app → bấm món trong lịch sử thì xem lại được công thức, không thêm lượt quay', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('food-roulette:v1', JSON.stringify({ filters: { fridge: ['trung'], maxMissing: 0 }, history: [{ dishId: 'trung-chien-thit-bam', at: 1 }] }));
+    render(<App />);
+    await user.click(screen.getByText(/Đã quay gần đây \(1\)/));
+    await user.click(screen.getByRole('button', { name: /Trứng chiên thịt/ }));
+    const card = within(screen.getByRole('region', { name: 'Kết quả' }));
+    expect(card.getByRole('heading', { level: 2, name: /Trứng chiên thịt/ })).toHaveFocus();
+    expect(card.getByText(/^Cần mua thêm:/)).toBeInTheDocument();
+    expect(screen.getByText(/Đã quay gần đây \(1\)/)).toBeInTheDocument();
+  });
+
+  it('có danh sách tên đầy đủ của các món đang bày trên vòng quay', () => {
+    render(<App />);
+    const names = within(screen.getByRole('list', { name: 'Món trên vòng quay', hidden: true })).getAllByRole('listitem', { hidden: true });
+    expect(names).toHaveLength(slices().length);
+    names.forEach((li) => expect(li.textContent).not.toContain('…'));
+  });
+
+  it('tủ lạnh trống → nói rõ "Đi chợ thêm" chưa có tác dụng; chọn đồ thì ẩn lời nhắc', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.getByText(/Chỉ tính khi bạn đã chọn đồ trong tủ lạnh/)).toBeInTheDocument();
+    await pickIngredient(user, 'trung', 'Trứng');
+    expect(screen.queryByText(/Chỉ tính khi bạn đã chọn đồ trong tủ lạnh/)).toBeNull();
+  });
 });

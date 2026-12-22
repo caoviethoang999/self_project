@@ -5,10 +5,12 @@ import { searchIngredients } from '../logic/search';
 interface Props {
   ingredients: Ingredient[];
   selected: string[];
+  /** Đồ vừa xoá hết, để hoàn tác; rỗng nếu không có gì. */
+  cleared: string[];
   onChange(ids: string[]): void;
 }
 
-export function FridgePicker({ ingredients, selected, onChange }: Props) {
+export function FridgePicker({ ingredients, selected, cleared, onChange }: Props) {
   const [query, setQuery] = useState('');
   const pickable = useMemo(() => ingredients.filter((x) => !x.staple), [ingredients]);
   const byId = useMemo(() => new Map(pickable.map((x) => [x.id, x])), [pickable]);
@@ -39,7 +41,14 @@ export function FridgePicker({ ingredients, selected, onChange }: Props) {
       <p className="hint">Chọn đồ đang có. Muối, đường, nước mắm, dầu ăn, tỏi, hành tím, bột nở coi như nhà nào cũng có. Chọn “Thịt gà” là tính cả ức, đùi, cánh.</p>
 
       <div className="chips selected" data-testid="fridge-selected">
-        {selected.length === 0 ? (
+        {selected.length === 0 && cleared.length > 0 ? (
+          <span className="undo" role="status">
+            Đã bỏ {cleared.length} thứ khỏi tủ lạnh.
+            <button type="button" className="link-btn" onClick={() => onChange(cleared)}>
+              Hoàn tác
+            </button>
+          </span>
+        ) : selected.length === 0 ? (
           <span className="hint">Chưa chọn gì: vòng quay lấy từ mọi món.</span>
         ) : (
           selected.filter((id) => byId.has(id)).map((id) => chip(byId.get(id)!))
