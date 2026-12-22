@@ -5,13 +5,21 @@ Dùng: python3 -I scripts/research/extract.py <url> [số dòng tối đa]
 import html
 import re
 import sys
+import time
 import urllib.request
 import urllib.parse
 
 url = sys.argv[1]
 limit = int(sys.argv[2]) if len(sys.argv) > 2 else 70
 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+for attempt in range(4):
+    try:
+        raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+        break
+    except OSError:
+        if attempt == 3:
+            raise
+        time.sleep(2 * (attempt + 1))
 
 
 def meta(prop: str) -> str:
@@ -45,7 +53,9 @@ def join_short(block):
 
 ing = find(lambda l: l.startswith("nguyên liệu") and len(l) < 120)
 ing_end = find(lambda l: l.startswith(("dụng cụ", "cách chọn", "cách chế biến", "hướng dẫn", "cách làm", "cách nấu")), (ing or 0) + 1)
-steps = find(lambda l: l.startswith(("cách chế biến", "cách làm", "cách nấu", "hướng dẫn cách", "các bước")) and len(l) < 120, ing_end or 0)
+steps = find(lambda l: l.startswith("cách chế biến") and len(l) < 120, ing_end or 0)
+if steps is None:
+    steps = find(lambda l: l.startswith(( "cách làm", "cách nấu", "hướng dẫn cách", "các bước")) and len(l) < 120, ing_end or 0)
 steps_end = find(lambda l: l.startswith(("thành phẩm", "click", "xem thêm", "mời bạn", "bài viết", "trên đây")), (steps or 0) + 1)
 
 print("TITLE", meta("og:title") or (re.search(r"<title>(.*?)</title>", raw, re.S) or [None, ""])[1].strip())

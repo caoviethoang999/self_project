@@ -3,12 +3,12 @@ import { INGREDIENTS, INGREDIENT_BY_ID } from './ingredients';
 import { DISHES } from './dishes';
 import { DRINKS } from './dishes/do-uong';
 import { needsDonenessNote } from './safety';
-import type { Recipe } from './types';
+import { CUISINE_LABEL, type Cuisine, type Recipe } from './types';
 
 const STAPLE_IDS = ['muoi', 'duong', 'tieu', 'nuoc-mam', 'nuoc-tuong', 'dau-an', 'toi', 'hanh-tim', 'nuoc'];
 const MIN_DISHES = 100;
 const MIN_RECIPES = 20;
-const MIN_SOURCED = 110;
+const MIN_SOURCED = 270;
 
 describe('dữ liệu', () => {
   it('id món không trùng', () => {
@@ -89,6 +89,21 @@ describe('dữ liệu', () => {
     for (const n of ['Ốc bươu', 'Sò huyết', 'Hến', 'Huyết heo luộc', 'Thịt bò xay'])
       expect(needsDonenessNote({ ...r, items: [{ name: n, amount: '1' }] }), n).toBe(true);
     expect(needsDonenessNote({ ...r, items: [{ name: 'Gốc ngò rí', amount: '1' }] })).toBe(false);
+  });
+
+  it('thịt cừu, thịt bê, tôm hùm, bạch tuộc, chả cá cũng phải hướng dẫn nấu chín', () => {
+    const r: Recipe = { servings: 1, items: [], steps: ['Nấu lên'] };
+    for (const n of ['Thịt cừu xay', 'Thịt bê', 'Đuôi tôm hùm', 'Bạch tuộc', 'Chả cá'])
+      expect(needsDonenessNote({ ...r, items: [{ name: n, amount: '1' }] }), n).toBe(true);
+    for (const id of ['thit-cuu', 'tom-hum', 'bach-tuoc', 'cha-ca', 'ca-ngu'])
+      expect(needsDonenessNote({ ...r, items: [{ ingredientId: id, name: 'x', amount: '1' }] }), id).toBe(true);
+    expect(needsDonenessNote({ ...r, items: [{ name: 'Bí đỏ', amount: '1' }] })).toBe(false);
+    expect(needsDonenessNote({ ...r, items: [{ ingredientId: 'dau-ga', name: 'Đậu gà đã nấu', amount: '1' }] })).toBe(false);
+  });
+
+  it('mọi nền ẩm thực đều có món', () => {
+    const used = new Set(DISHES.map((d) => d.cuisine));
+    expect(Object.keys(CUISINE_LABEL).filter((c) => !used.has(c as Cuisine))).toEqual([]);
   });
 
   it('món có source: url https, có tên', () => {

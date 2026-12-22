@@ -17,7 +17,7 @@ export interface Ingredient {
   aliases?: string[];
 }
 
-export type Cuisine = 'viet' | 'trung' | 'nhat' | 'han' | 'thai' | 'a-khac' | 'y' | 'phap' | 'my' | 'au-khac';
+export type Cuisine = 'viet' | 'trung' | 'nhat' | 'han' | 'thai' | 'a-khac' | 'y' | 'phap' | 'my' | 'au-khac' | 'an-do' | 'trung-dong' | 'chau-phi' | 'my-latin' | 'uc';
 
 export type DishKind = 'mon-chinh' | 'mon-phu' | 'canh-sup' | 'trang-mieng' | 'do-uong';
 
@@ -78,6 +78,11 @@ export const CUISINE_LABEL: Record<Cuisine, string> = {
   phap: 'Pháp',
   my: 'Mỹ',
   'au-khac': 'Châu Âu',
+  'an-do': 'Ấn Độ',
+  'trung-dong': 'Trung Đông',
+  'chau-phi': 'Châu Phi',
+  'my-latin': 'Mỹ Latinh',
+  uc: 'Úc & New Zealand',
 };
 
 export const GROUP_LABEL: Record<IngredientGroup, string> = {
