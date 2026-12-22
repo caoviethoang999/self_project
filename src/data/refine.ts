@@ -40,6 +40,7 @@ const SPECIFIC: Record<string, [id: string, name: RegExp][]> = {
     ['cheddar', /cheddar|monterey/i],
     ['pho-mai-kem', /cream cheese|phô mai kem/i],
     ['mascarpone', /mascarpone/i],
+    ['halloumi', /halloumi/i],
     ['feta', /feta/i],
     ['ricotta', /ricotta/i],
     ['gruyere', /gruyère|emmentaler|comté/i],

@@ -9,10 +9,11 @@ export const isSweet = (d: Dish): boolean => d.kind === 'trang-mieng' || SWEET_I
 
 /* ---------- Nguyên liệu chính ---------- */
 
-export type MainId = 'ga' | 'heo' | 'bo' | 'cuu' | 'ca' | 'tom-cua-muc' | 'xuc-xich' | 'trung' | 'dau-hu' | 'mi-bun' | 'com-xoi';
+export type MainId = 'ga' | 'vit' | 'heo' | 'bo' | 'cuu' | 'ca' | 'tom-cua-muc' | 'xuc-xich' | 'trung' | 'dau-hu' | 'mi-bun' | 'com-xoi';
 
 export const MAINS: { id: MainId; name: string }[] = [
   { id: 'ga', name: 'Thịt gà' },
+  { id: 'vit', name: 'Thịt vịt' },
   { id: 'heo', name: 'Thịt heo (lợn)' },
   { id: 'bo', name: 'Thịt bò' },
   { id: 'cuu', name: 'Thịt cừu, dê' },
@@ -27,11 +28,12 @@ export const MAINS: { id: MainId; name: string }[] = [
 
 const MAIN_INGREDIENTS: Record<MainId, string[]> = {
   ga: ['thit-ga', 'uc-ga', 'dui-ga', 'canh-ga', 'ga-nguyen-con', 'ga-xay'],
+  vit: ['thit-vit'],
   heo: ['thit-heo', 'ba-chi', 'vai-heo', 'than-heo', 'gio-heo', 'xa-xiu', 'suon-heo', 'heo-xay'],
   bo: ['thit-bo', 'bo-xay', 'bap-nam-bo', 'suon-bo', 'than-bo'],
   cuu: ['thit-cuu', 'thit-de'],
   ca: ['ca-hoi', 'ca-phi-le', 'ca-ngu', 'ca-ngu-hop'],
-  'tom-cua-muc': ['tom', 'tom-hum', 'cua', 'muc', 'bach-tuoc', 'ngheu'],
+  'tom-cua-muc': ['tom', 'tom-hum', 'cua', 'muc', 'bach-tuoc', 'ngheu', 'so-diep'],
   'xuc-xich': ['xuc-xich', 'lap-xuong', 'giam-bong', 'thit-xong-khoi', 'cha-lua', 'thit-hop'],
   trung: ['trung'],
   'dau-hu': ['dau-hu'],
@@ -58,7 +60,7 @@ export function mainsOf(d: Dish): Set<MainId> {
     if (/gà/i.test(item.name)) out.add('ga');
   }
   // Trứng chỉ để kết dính nhân thịt hay nhào bột thì không phải món trứng.
-  const eggIsMinor = (['ga', 'heo', 'bo', 'cuu', 'ca', 'tom-cua-muc'] as MainId[]).some((m) => out.has(m)) || d.ingredients.includes('bot-mi');
+  const eggIsMinor = (['ga', 'vit', 'heo', 'bo', 'cuu', 'ca', 'tom-cua-muc'] as MainId[]).some((m) => out.has(m)) || d.ingredients.includes('bot-mi');
   if (eggIsMinor && !/trứng/i.test(d.name)) out.delete('trung');
   return out;
 }
@@ -81,7 +83,7 @@ export const COUNTRIES: { id: string; name: string; region: Region }[] = [
   { id: 'a-khac', name: 'Châu Á (khác)', region: 'Châu Á' },
   { id: 'y', name: 'Ý', region: 'Châu Âu' },
   { id: 'phap', name: 'Pháp', region: 'Châu Âu' },
-  { id: 'anh', name: 'Anh & Scotland', region: 'Châu Âu' },
+  { id: 'anh', name: 'Anh, Scotland & Wales', region: 'Châu Âu' },
   { id: 'hy-lap', name: 'Hy Lạp', region: 'Châu Âu' },
   { id: 'tay-ban-nha', name: 'Tây Ban Nha', region: 'Châu Âu' },
   { id: 'duc', name: 'Đức', region: 'Châu Âu' },
@@ -91,6 +93,9 @@ export const COUNTRIES: { id: string; name: string; region: Region }[] = [
   { id: 'hungary', name: 'Hungary', region: 'Châu Âu' },
   { id: 'thuy-si', name: 'Thuỵ Sĩ', region: 'Châu Âu' },
   { id: 'nga', name: 'Nga', region: 'Châu Âu' },
+  { id: 'ukraine', name: 'Ukraine', region: 'Châu Âu' },
+  { id: 'ba-lan', name: 'Ba Lan', region: 'Châu Âu' },
+  { id: 'bac-au', name: 'Bắc Âu', region: 'Châu Âu' },
   { id: 'au-khac', name: 'Châu Âu (khác)', region: 'Châu Âu' },
   { id: 'my', name: 'Mỹ', region: 'Châu Mỹ' },
   { id: 'mexico', name: 'Mexico', region: 'Châu Mỹ' },
@@ -102,35 +107,42 @@ export const COUNTRIES: { id: string; name: string; region: Region }[] = [
   { id: 'jamaica', name: 'Jamaica', region: 'Châu Mỹ' },
   { id: 'my-latin', name: 'Mỹ Latinh (khác)', region: 'Châu Mỹ' },
   { id: 'tho-nhi-ky', name: 'Thổ Nhĩ Kỳ', region: 'Trung Đông, châu Phi, châu Úc' },
+  { id: 'israel', name: 'Israel & Do Thái', region: 'Trung Đông, châu Phi, châu Úc' },
   { id: 'trung-dong', name: 'Trung Đông', region: 'Trung Đông, châu Phi, châu Úc' },
+  { id: 'maroc', name: 'Maroc', region: 'Trung Đông, châu Phi, châu Úc' },
   { id: 'nam-phi', name: 'Nam Phi', region: 'Trung Đông, châu Phi, châu Úc' },
   { id: 'chau-phi', name: 'Châu Phi (khác)', region: 'Trung Đông, châu Phi, châu Úc' },
   { id: 'uc', name: CUISINE_LABEL.uc, region: 'Trung Đông, châu Phi, châu Úc' },
 ];
 
 const BY_COUNTRY: Record<string, string> = {
-  philippines: 'ga-adobo sinigang pancit lumpia halo-halo turon kare-kare ga-inasal pandesal banh-ube banh-flan banh-khoai-mi',
+  philippines: 'ga-adobo sinigang pancit lumpia halo-halo turon kare-kare ga-inasal pandesal banh-ube banh-flan banh-khoai-mi bibingka champorado',
   indonesia: 'mi-tron-indomie nasi-goreng ga-satay rendang',
-  malaysia: 'roti-canai laksa-tom com-ga-hai-nam',
-  anh: 'fish-and-chips cottage-pie beef-wellington scones sticky-toffee-pudding yorkshire-pudding bangers-and-mash toad-in-the-hole shepherds-pie crumble-tao banoffee-pie trifle hot-cross-buns mince-pies flapjack scotch-egg shortbread',
-  'hy-lap': 'moussaka salad-hy-lap souvlaki tzatziki spanakopita gyros pastitsio sup-ga-chanh-hy-lap cuu-nuong-hy-lap keftedes tom-saganaki frappe-hy-lap',
+  malaysia: 'roti-canai laksa-tom com-ga-hai-nam hokkien-mee',
+  anh: 'fish-and-chips cottage-pie beef-wellington scones sticky-toffee-pudding yorkshire-pudding bangers-and-mash toad-in-the-hole shepherds-pie crumble-tao banoffee-pie trifle hot-cross-buns mince-pies flapjack scotch-egg shortbread cornish-pasty welsh-rarebit bubble-and-squeak crumpets steak-pie espresso-martini gin-tonic',
+  'hy-lap': 'moussaka salad-hy-lap souvlaki tzatziki spanakopita gyros pastitsio sup-ga-chanh-hy-lap cuu-nuong-hy-lap keftedes tom-saganaki frappe-hy-lap bach-tuoc-hy-lap gemista sup-dau-trang-hy-lap khoai-tay-chanh-hy-lap loukoumades ga-nuong-hy-lap souvlaki-ga',
   'tay-ban-nha': 'paella gazpacho tortilla-tay-ban-nha patatas-bravas churros tom-toi-tay-ban-nha croquetas sot-romesco sangria',
-  duc: 'currywurst pretzel salad-khoai-tay-duc banh-rung-den bratwurst stollen',
+  duc: 'currywurst pretzel salad-khoai-tay-duc banh-rung-den bratwurst stollen banh-vien-khoai-tay-duc lebkuchen',
   ao: 'schnitzel strudel-tao linzer-torte sachertorte kaiserschmarrn',
   'bo-dao-nha': 'caldo-verde piri-piri-ga pastel-de-nata',
-  ireland: 'irish-stew colcannon soda-bread',
+  ireland: 'irish-stew colcannon soda-bread irish-coffee',
   hungary: 'goulash-hungary ga-paprikash',
   'thuy-si': 'fondue-pho-mai rosti',
   nga: 'bo-stroganoff blini',
+  ukraine: 'borscht ga-kiev',
+  'ba-lan': 'pierogi paczki',
+  'bac-au': 'thit-vien-thuy-dien gravlax aebleskiver banh-bach-dau-khau',
   mexico:
-    'tacos-bo guacamole quesadilla burrito enchiladas chilaquiles pozole fajitas-ga nachos carnitas tamales elote tres-leches birria-tacos albondigas tacos-al-pastor tacos-ca sup-tortilla huevos-rancheros flautas pico-de-gallo conchas tostada-bo chiles-rellenos ga-sot-mole barbacoa carne-asada horchata agua-fresca',
+    'tacos-bo guacamole quesadilla burrito enchiladas chilaquiles pozole fajitas-ga nachos carnitas tamales elote tres-leches birria-tacos albondigas tacos-al-pastor tacos-ca sup-tortilla huevos-rancheros flautas pico-de-gallo conchas tostada-bo chiles-rellenos ga-sot-mole barbacoa carne-asada horchata agua-fresca com-do-mexico salsa-verde ga-tinga champurrado margarita',
   canada: 'poutine bagel tourtiere butter-tarts',
-  argentina: 'empanadas chimichurri-bo alfajores',
+  argentina: 'empanadas chimichurri-bo alfajores choripan',
   brazil: 'pao-de-queijo brigadeiro',
   peru: 'ceviche lomo-saltado',
   cuba: 'sandwich-cuba picadillo mojito-khong-con',
   jamaica: 'ga-jerk rice-and-peas ca-ri-de',
-  'tho-nhi-ky': 'kebab-adana menemen',
+  'tho-nhi-ky': 'kebab-adana menemen imam-bayildi trung-tho-nhi-ky',
+  israel: 'banh-khoai-tay-chien babka-socola salad-israel challah rugelach',
+  maroc: 'tagine-ga tagine-cuu',
   'nam-phi': 'bobotie malva-pudding',
 };
 
