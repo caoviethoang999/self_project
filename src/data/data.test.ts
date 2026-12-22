@@ -9,7 +9,7 @@ import { CUISINE_LABEL, type Cuisine, type Recipe } from './types';
 const STAPLE_IDS = ['muoi', 'duong', 'tieu', 'nuoc-mam', 'nuoc-tuong', 'dau-an', 'toi', 'hanh-tim', 'nuoc'];
 const MIN_DISHES = 100;
 const MIN_RECIPES = 20;
-const MIN_SOURCED = 978;
+const MIN_SOURCED = 1049;
 
 describe('dữ liệu', () => {
   it('id món không trùng', () => {
