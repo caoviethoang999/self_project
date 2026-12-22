@@ -8,7 +8,7 @@ import { CUISINE_LABEL, type Cuisine, type Recipe } from './types';
 const STAPLE_IDS = ['muoi', 'duong', 'tieu', 'nuoc-mam', 'nuoc-tuong', 'dau-an', 'toi', 'hanh-tim', 'nuoc'];
 const MIN_DISHES = 100;
 const MIN_RECIPES = 20;
-const MIN_SOURCED = 500;
+const MIN_SOURCED = 565;
 
 describe('dữ liệu', () => {
   it('id món không trùng', () => {
@@ -138,6 +138,11 @@ describe('dữ liệu', () => {
       return !d.recipe || !d.recipe.source || n < 2 || n > 3 || !d.image;
     }).map((d) => d.id);
     expect(bad).toEqual([]);
+  });
+
+  it('không có hai món trùng tên', () => {
+    const names = DISHES.map((d) => d.name.toLowerCase());
+    expect(names.filter((n, k) => names.indexOf(n) !== k)).toEqual([]);
   });
 
   it('không có hai món dùng chung một công thức nguồn', () => {
