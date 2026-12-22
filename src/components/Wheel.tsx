@@ -25,7 +25,8 @@ const short = (s: string, max: number) => (s.length > max ? s.slice(0, max - 1) 
 export function Wheel({ labels, rotation, spinning, onSpinEnd }: Props) {
   const n = labels.length;
   const w = 360 / Math.max(n, 1);
-  const maxChars = n <= 6 ? 15 : 13;
+  // Chữ chạy từ gần tâm ra viền: khoảng 95 đơn vị, vừa emoji và 12 ký tự cỡ 11.
+  const maxChars = n === 1 ? 24 : 12;
 
   return (
     <svg className="wheel" viewBox="0 0 320 320" role="img" aria-label={`Vòng quay có ${n} món`}>
@@ -63,7 +64,7 @@ export function Wheel({ labels, rotation, spinning, onSpinEnd }: Props) {
                 textAnchor={n === 1 ? 'middle' : 'start'}
                 dominantBaseline="middle"
                 className="slice-label"
-                fontSize={n <= 6 ? 13 : 11}
+                fontSize={n === 1 ? 13 : 11}
               >
                 <tspan>{l.emoji} </tspan>
                 {short(l.name, maxChars)}
