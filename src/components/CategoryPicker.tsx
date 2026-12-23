@@ -31,7 +31,7 @@ export function CategoryPicker({ value, onChange }: Props) {
   );
 
   return (
-    <section className="panel filters" aria-labelledby="category-title">
+    <section className="panel filters category" aria-labelledby="category-title">
       <div className="panel-head">
         <h2 id="category-title">Quay theo loại</h2>
         {active && (

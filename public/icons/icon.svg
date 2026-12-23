@@ -1,12 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#1f3f8f"/>
-  <circle cx="256" cy="256" r="200" fill="#ffffff"/>
-  <g fill="#dde5f6">
-    <path d="M256 256 L256 70 A186 186 0 0 1 417 163 Z"/>
-    <path d="M256 256 L417 349 A186 186 0 0 1 256 442 Z"/>
-    <path d="M256 256 L95 349 A186 186 0 0 1 95 163 Z"/>
-  </g>
-  <circle cx="256" cy="256" r="200" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="0.1 24" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="64" fill="#d62839" stroke="#ffffff" stroke-width="12"/>
-  <path d="M232 40 L280 40 L256 92 Z" fill="#d62839"/>
+<rect width="512" height="512" fill="#0a7a50"/>
+<circle cx="256" cy="256" r="200" fill="#ffd400"/>
+<path d="M256 256L256.0 66.0A190 190 0 0 1 351.0 91.5Z" fill="#c81d12"/>
+<path d="M256 256L351.0 91.5A190 190 0 0 1 420.5 161.0Z" fill="#fff"/>
+<path d="M256 256L420.5 161.0A190 190 0 0 1 446.0 256.0Z" fill="#c81d12"/>
+<path d="M256 256L446.0 256.0A190 190 0 0 1 420.5 351.0Z" fill="#fff"/>
+<path d="M256 256L420.5 351.0A190 190 0 0 1 351.0 420.5Z" fill="#c81d12"/>
+<path d="M256 256L351.0 420.5A190 190 0 0 1 256.0 446.0Z" fill="#fff"/>
+<path d="M256 256L256.0 446.0A190 190 0 0 1 161.0 420.5Z" fill="#c81d12"/>
+<path d="M256 256L161.0 420.5A190 190 0 0 1 91.5 351.0Z" fill="#fff"/>
+<path d="M256 256L91.5 351.0A190 190 0 0 1 66.0 256.0Z" fill="#c81d12"/>
+<path d="M256 256L66.0 256.0A190 190 0 0 1 91.5 161.0Z" fill="#fff"/>
+<path d="M256 256L91.5 161.0A190 190 0 0 1 161.0 91.5Z" fill="#c81d12"/>
+<path d="M256 256L161.0 91.5A190 190 0 0 1 256.0 66.0Z" fill="#fff"/>
+<circle cx="256" cy="256" r="156" fill="#ffd400"/>
+<path d="M256 256L183.0 129.6A146 146 0 0 1 329.0 129.6Z" fill="#fff"/>
+<path d="M256 256L329.0 129.6A146 146 0 0 1 402.0 256.0Z" fill="#ffd400"/>
+<path d="M256 256L402.0 256.0A146 146 0 0 1 329.0 382.4Z" fill="#0c3f8f"/>
+<path d="M256 256L329.0 382.4A146 146 0 0 1 183.0 382.4Z" fill="#fff"/>
+<path d="M256 256L183.0 382.4A146 146 0 0 1 110.0 256.0Z" fill="#ffd400"/>
+<path d="M256 256L110.0 256.0A146 146 0 0 1 183.0 129.6Z" fill="#0c3f8f"/>
+<circle cx="256" cy="256" r="66" fill="#c81d12" stroke="#ffd400" stroke-width="14"/>
+<path d="M222 44H290L256 122Z" fill="#0c3f8f" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
 </svg>

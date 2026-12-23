@@ -124,24 +124,23 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="masthead">
-        <h1>Hôm nay nấu gì?</h1>
-        <p>
-          {filters.fridge.length > 0 ? `${matches.length} món hợp với tủ lạnh của bạn` : `${matches.length} món để chọn`}
-          {matches.length > wheelSet.length && `, vòng quay đang bày ${wheelSet.length}`}
-        </p>
-        {badLink && (
-          <p className="bad-link" role="status">
-            Không tìm thấy món trong link này. Bạn quay một món khác nhé.
-          </p>
-        )}
-      </header>
-
       <main className="layout">
         <div className="stage" ref={stageRef}>
+          <header className="masthead">
+            <h1>Hôm nay nấu gì?</h1>
+            <p>
+              {filters.fridge.length > 0 ? `${matches.length} món hợp với tủ lạnh của bạn` : matches.length === DISHES.length ? `${matches.length} món có ảnh và công thức. Quay một món rồi nấu thôi.` : `${matches.length} món để chọn`}
+            </p>
+            {badLink && (
+              <p className="bad-link" role="status">
+                Không tìm thấy món trong link này. Bạn quay một món khác nhé.
+              </p>
+            )}
+          </header>
+
           <div className="plate">
             <Wheel
-              labels={wheelSet.map((m) => ({ emoji: m.dish.emoji, name: m.dish.name }))}
+              labels={wheelSet.map((m) => ({ emoji: m.dish.emoji, name: m.dish.name, image: m.dish.image?.url }))}
               rotation={rotation}
               spinning={spinning}
               onSpinEnd={finishSpin}
@@ -158,25 +157,24 @@ export default function App() {
             </button>
           </div>
 
-          {matches.length === 0 ? (
-            <EmptyState filters={filters} onRelax={changeFilters} />
-          ) : (
-            matches.length > wheelSet.length && (
-              <button type="button" className="link-btn reshuffle" onClick={() => setShuffle((s) => s + 1)} disabled={spinning}>
-                Đổi bộ món khác
-              </button>
-            )
-          )}
+          {matches.length === 0 && <EmptyState filters={filters} onRelax={changeFilters} />}
 
           {wheelSet.length > 0 && (
-            <details className="on-wheel">
-              <summary>Xem tên đầy đủ {wheelSet.length} món trên vòng quay</summary>
-              <ul aria-label="Món trên vòng quay">
-                {wheelSet.map((m) => (
-                  <li key={m.dish.id}>{m.dish.name}</li>
-                ))}
-              </ul>
-            </details>
+            <div className="wheel-tools">
+              {matches.length > wheelSet.length && (
+                <button type="button" className="btn-tool" onClick={() => setShuffle((s) => s + 1)} disabled={spinning}>
+                  Đổi bộ món khác
+                </button>
+              )}
+              <details className="on-wheel">
+                <summary>Xem tên {wheelSet.length} món</summary>
+                <ul aria-label="Món trên vòng quay">
+                  {wheelSet.map((m) => (
+                    <li key={m.dish.id}>{m.dish.name}</li>
+                  ))}
+                </ul>
+              </details>
+            </div>
           )}
 
           <p className="visually-hidden" aria-live="polite" data-testid="result-announcer">
