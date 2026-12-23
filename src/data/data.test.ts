@@ -185,6 +185,10 @@ describe('dữ liệu', () => {
     expect(clashes).toEqual([]);
   });
 
+  it('không lấy công thức hay ảnh từ trang cửa hàng điện máy', () => {
+    expect(JSON.stringify(DISHES).match(/https?:[^"]*(dienmay|tgdd|bachhoaxanh|fptshop|hoanghamobile)[^"]*/g)).toBeNull();
+  });
+
   it(`có ít nhất ${MIN_SOURCED} món`, () => {
     expect(DISHES.length).toBeGreaterThanOrEqual(MIN_SOURCED);
   });
