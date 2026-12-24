@@ -17,7 +17,7 @@ async function pickIngredient(user: ReturnType<typeof userEvent.setup>, query: s
 
 beforeEach(() => {
   localStorage.clear();
-  window.history.replaceState(null, '', '/self_project/');
+  window.history.replaceState(null, '', '/roulette-recipes/');
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -207,7 +207,7 @@ describe('App', () => {
   });
 
   it('mở link riêng của một món → hiện công thức món đó, không tính là một lượt quay', () => {
-    window.history.replaceState(null, '', '/self_project/?mon=pho-bo');
+    window.history.replaceState(null, '', '/roulette-recipes/?mon=pho-bo');
     render(<App />);
     expect(screen.getByRole('heading', { level: 2, name: 'Phở bò' })).toBeInTheDocument();
     expect(document.title).toBe('Phở bò | Vòng quay món ăn');
@@ -215,7 +215,7 @@ describe('App', () => {
   });
 
   it('link món không tồn tại → app mở bình thường và báo không tìm thấy', () => {
-    window.history.replaceState(null, '', '/self_project/?mon=khong-co');
+    window.history.replaceState(null, '', '/roulette-recipes/?mon=khong-co');
     render(<App />);
     expect(screen.queryByRole('region', { name: 'Kết quả' })).toBeNull();
     expect(screen.getByText(/Không tìm thấy món trong link này/)).toBeInTheDocument();
@@ -229,7 +229,7 @@ describe('App', () => {
     finishSpin();
     expect(window.location.search).toMatch(/^\?mon=[a-z0-9-]+$/);
     act(() => {
-      window.history.replaceState(null, '', '/self_project/');
+      window.history.replaceState(null, '', '/roulette-recipes/');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
     expect(screen.queryByRole('region', { name: 'Kết quả' })).toBeNull();
@@ -255,7 +255,7 @@ describe('App', () => {
     finishSpin();
     expect(within(screen.getByRole('region', { name: 'Kết quả' })).getByText('Khó làm')).toBeInTheDocument();
     unmount();
-    window.history.replaceState(null, '', '/self_project/');
+    window.history.replaceState(null, '', '/roulette-recipes/');
     render(<App />);
     expect(level().getByRole('button', { name: 'Khó' })).toHaveAttribute('aria-pressed', 'true');
     await user.click(screen.getByRole('button', { name: '15 phút' }));

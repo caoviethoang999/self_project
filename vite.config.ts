@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { IMAGE_CACHE } from './src/pwa/runtimeCaching';
 
 export default defineConfig({
-  base: '/self_project/',
+  base: '/roulette-recipes/',
   build: {
     rolldownOptions: {
       output: {
@@ -32,8 +32,8 @@ export default defineConfig({
         description: 'Chọn nguyên liệu trong tủ lạnh, quay ra món để tự nấu.',
         lang: 'vi',
         display: 'standalone',
-        start_url: '/self_project/',
-        scope: '/self_project/',
+        start_url: '/roulette-recipes/',
+        scope: '/roulette-recipes/',
         theme_color: '#0a7a50',
         background_color: '#0a7a50',
         icons: [
