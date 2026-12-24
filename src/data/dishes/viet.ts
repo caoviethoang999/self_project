@@ -462,7 +462,7 @@ export const VIET: Dish[] = [
       source: { name: 'Takes Two Eggs', url: 'https://takestwoeggs.com/canh-mong-toi/' },
       alternatives: [
         { name: 'Món Ngon Mỗi Ngày', url: 'https://monngonmoingay.com/canh-mong-toi-tom-bap/' },
-        { name: 'Món Ngon Mỗi Ngày', url: 'https://monngonmoingay.com/canh-muop-mong-toi-nau-tom/' },
+        { name: 'Vicky Pham', url: 'https://vickypham.com/blog/vietnamese-malabar-spinach-ground-beef-soup-canh-mong-toi-nau-thit-bam/' },
       ],
     },
   },
@@ -2124,7 +2124,7 @@ export const VIET: Dish[] = [
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-grilled-beef-lolot-leaves-bo-cuon-la-lot/' },
       alternatives: [
         { name: 'Runaway Rice', url: 'https://runawayrice.com/appetizers/beef-wrapped-in-betel-leaves-bo-la-lot/' },
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-pork-in-betel-leaves-cha-la-lot/' },
+        { name: 'Vicky Pham', url: 'https://vickypham.com/blog/vietnamese-grilled-beef-betel-leaves/' },
       ],
     },
   },
@@ -2699,8 +2699,8 @@ export const VIET: Dish[] = [
       safetyNote: 'Đùi vịt phải chín hẳn, đạt 74°C. Măng cần luộc kỹ và đổ bỏ nước luộc.',
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/bun-mang-vit-vietnamese-duck-vermicelli-noodle-soup/' },
       alternatives: [
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-duck-noodle-soup-mi-vit-tiem/' },
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-ginger-braised-duck-vit-kho-gung/' },
+        { name: 'Vicky Pham', url: 'https://vickypham.com/blog/vietnamese-duck-noodle-soup-bamboo-shoots-bun-mang-vit/' },
+        { name: 'Savoury Days', url: 'https://www.savourydays.com/cach-lam-bun-mang-vit/' },
       ],
     },
   },
@@ -2732,8 +2732,8 @@ export const VIET: Dish[] = [
       ],
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-ginger-braised-duck-vit-kho-gung/' },
       alternatives: [
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/bun-mang-vit-vietnamese-duck-vermicelli-noodle-soup/' },
         { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/moms-best-braised-duck-leg/' },
+        { name: 'Bếp Mina', url: 'https://bepmina.vn/mon-viet/cach-lam-thit-vit-kho-gung/' },
       ],
     },
   },
@@ -2776,8 +2776,8 @@ export const VIET: Dish[] = [
       ],
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-duck-noodle-soup-mi-vit-tiem/' },
       alternatives: [
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/bun-mang-vit-vietnamese-duck-vermicelli-noodle-soup/' },
         { name: 'Vicky Pham', url: 'https://vickypham.com/blog/easy-vietnamese-roast-duck-egg-noodle-soup-mi-vit-tiem/' },
+        { name: 'Savoury Days', url: 'https://www.savourydays.com/cach-nau-my-vit-tiem/' },
       ],
     },
   },
@@ -2818,8 +2818,8 @@ export const VIET: Dish[] = [
       safetyNote: 'Gà phải chín hẳn, đạt 74°C.',
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/mi-quang-vietnamese-quang-noodle/' },
       alternatives: [
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-turmeric-fish-noodles-cha-ca/' },
         { name: 'Vicky Pham', url: 'https://vickypham.com/blog/central-vietnams-must-eat-noodle-dish-mi-quang/' },
+        { name: 'Món Ngon Mỗi Ngày', url: 'https://monngonmoingay.com/lich-phat-song/mi-quang-l1/' },
       ],
     },
   },
@@ -2852,7 +2852,7 @@ export const VIET: Dish[] = [
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-pumpkin-soup-canh-bi-do/' },
       alternatives: [
         { name: 'Takes Two Eggs', url: 'https://takestwoeggs.com/vietnamese-kabocha-squash-soup-with-pork-ribs/' },
-        { name: 'Takes Two Eggs', url: 'https://takestwoeggs.com/canh-mong-toi/' },
+        { name: 'Vicky Pham', url: 'https://vickypham.com/blog/vietnamese-pork-rib-soup-with-kabocha-pumpkin-canh-suon-nau-bi-do/' },
       ],
     },
   },
@@ -2922,7 +2922,7 @@ export const VIET: Dish[] = [
       source: { name: 'The Modern Proper', url: 'https://themodernproper.com/grilled-lemongrass-chicken' },
       alternatives: [
         { name: 'Takes Two Eggs', url: 'https://takestwoeggs.com/vietnamese-lemongrass-chicken/' },
-        { name: 'The Modern Proper', url: 'https://themodernproper.com/lemongrass-chicken-thighs' },
+        { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/vietnamese-lemongrass-chicken/' },
       ],
     },
   },
@@ -3272,8 +3272,8 @@ export const VIET: Dish[] = [
       ],
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-beef-pasta-stir-fry-nui-xao-bo/' },
       alternatives: [
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-macaroni-soup-with-pork-ribs/' },
         { name: 'Vicky Pham', url: 'https://vickypham.com/blog/nui-xao-bo-vietnamese-stir-fried-pasta-with-beef-and-tomatoes/' },
+        { name: 'Bếp Mina', url: 'https://bepmina.vn/mon-viet/cach-lam-nui-xao-bo/' },
       ],
     },
   },

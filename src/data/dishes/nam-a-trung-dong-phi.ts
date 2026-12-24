@@ -778,7 +778,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/jollof-rice/' },
       alternatives: [
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/crab-jollof-rice-recipe' },
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/sierra-leone-jollof-rice-recipe' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/jollof-rice-ghana/' },
       ],
     },
   },
@@ -1942,8 +1942,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       ],
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/vada-pav-recipe' },
       alternatives: [
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/batata-vada-coriander-chutney-recipe' },
         { name: 'Swasthi\'s Recipes', url: 'https://www.indianhealthyrecipes.com/vada-pav-recipe/' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/batata-vada-coriander-chutney-recipe' },
       ],
     },
   },
@@ -2014,8 +2014,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       ],
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/sada-pulao-recipe' },
       alternatives: [
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/narangi-pulao-recipe' },
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/jeera-pulao-indian-cumin-rice/' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/narangi-pulao-recipe' },
       ],
     },
   },
@@ -2047,8 +2047,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/rice-kheer-recipe/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/article/how-to-make-rice-kheer/' },
         { name: 'Swasthi\'s Recipes', url: 'https://www.indianhealthyrecipes.com/rice-kheer-recipe-chawal-ki-kheer/' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/article/how-to-make-rice-kheer/' },
       ],
     },
   },
@@ -2127,8 +2127,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       ],
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/gobi-manchurian' },
       alternatives: [
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/manchurian-chicken' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/crispy-cauliflower-recipe/' },
+        { name: 'CiCi Li', url: 'https://cicili.tv/gobi-manchurian/' },
       ],
     },
   },
@@ -2269,7 +2269,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/kefta-mkaouara-moroccan-meatball-and-egg-tagine/' },
       alternatives: [
         { name: 'I am a food blog', url: 'https://iamafoodblog.com/moroccan-lamb-meatballs-in-tomato-sauce/' },
-        { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/kefta-moroccan-meatballs/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/kefta-mkaouara-moroccan-meatball-tagine/' },
       ],
     },
   },
@@ -2302,8 +2302,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       ],
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/mujadara-green-lentils-recipe' },
       alternatives: [
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/mujadara-bulgur-wheat-brown-lentils-recipe' },
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/rice-and-lentils.html' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/mujadara-bulgur-wheat-brown-lentils-recipe' },
       ],
     },
   },
@@ -2376,8 +2376,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       ],
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/kibbeh' },
       alternatives: [
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/fried-kibbeh-bulgur-meat-parcels' },
         { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/lamb-kofta.html' },
+        { name: 'Ozlem\'s Turkish Table', url: 'https://ozlemsturkishtable.com/2013/10/homemade-oruk-a-version-of-kibbeh-or-baked-icli-kofte-antakya-style/' },
       ],
     },
   },
@@ -2478,7 +2478,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/turkish-simit-breads-recipe' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/simits/' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/bagels-recipe' },
+        { name: 'Ozlem\'s Turkish Table', url: 'https://ozlemsturkishtable.com/2012/02/simit-sesame-encrusted-bread-rings/' },
       ],
     },
   },
@@ -2654,8 +2654,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Công thức gốc ngâm ở nhiệt độ phòng; món nhiều sữa nên ngâm trong tủ lạnh sẽ an toàn hơn.',
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/rasmalai' },
       alternatives: [
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/rasgulla' },
         { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/gulab-jamun-recipe' },
+        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/rasgulla' },
       ],
     },
   },
@@ -2766,8 +2766,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Thịt bò phải luộc chín mềm trước khi cho vào nồi. Không đun dầu cọ đến bốc khói.',
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/egusi-soup-recipe/' },
       alternatives: [
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/efo-riro-spinach-stew/' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/spinach-lentil-stew/' },
+        { name: 'Low Carb Africa', url: 'https://lowcarbafrica.com/nigerian-egusi-soup/' },
       ],
     },
   },
@@ -2801,8 +2801,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Thịt bò phải luộc chín mềm trước. Ớt scotch bonnet rất cay, đeo găng khi cắt.',
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/efo-riro-spinach-stew/' },
       alternatives: [
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/egusi-soup-recipe/' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/spinach-lentil-stew/' },
+        { name: 'Low Carb Africa', url: 'https://lowcarbafrica.com/efo-riro-nigerian-spinach-stew/' },
       ],
     },
   },
@@ -2867,8 +2867,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Gà phải chín hẳn tới xương. Berbere cay, nên cho từ từ nếu ăn cay kém.',
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/doro-wat-ethiopian-chicken-stew/' },
       alternatives: [
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/berbere-spice/' },
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/spicy-chicken-and-peanut-stew.html' },
+        { name: 'Low Carb Africa', url: 'https://lowcarbafrica.com/doro-wat-spicy-ethiopian-chicken-stew/' },
       ],
     },
   },
@@ -3026,7 +3026,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/easy-kelewele-spicy-fried-plantains/' },
       alternatives: [
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/jollof-rice-with-kelewele-recipe' },
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/fried-plantains/' },
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/fried-plantain.html' },
       ],
     },
   },
@@ -3060,8 +3060,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Dầu và siro đường rất nóng, dễ bỏng nặng: không để trẻ em lại gần. Bột lên men có mùi lạ hoặc mốc thì bỏ.',
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/jalebi-recipe' },
       alternatives: [
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/gulab-jamun-recipe' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/gulab-jamun-recipe/' },
+        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/gulab-jamun-recipe' },
       ],
     },
   },
@@ -3141,8 +3141,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Gà còn xương phải chín tới sát xương, nước chảy ra trong. Nhặt bỏ gia vị nguyên hạt khi ăn.',
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/chicken-dopiaza' },
       alternatives: [
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/chicken-dhansak' },
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/vietnamese-chicken-curry/' },
+        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/chicken-dhansak' },
       ],
     },
   },
@@ -3182,8 +3182,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       ],
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/chicken-dhansak' },
       alternatives: [
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/easy-peasy-lentil-curry' },
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/instant-pot-lentil-curry/' },
+        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/easy-peasy-lentil-curry' },
       ],
     },
   },
@@ -3363,8 +3363,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Đậu xay sống phải chiên chín hẳn. Habanero rất cay, đeo găng khi cắt.',
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/akara-acaraje/' },
       alternatives: [
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/black-eyed-peas-salad/' },
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/instant-pot-black-eyed-peas/' },
+        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/black-eyed-peas-salad/' },
       ],
     },
   },
@@ -3401,8 +3401,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Gan phải chín hẳn. Gan rất nhiều vitamin A, người có thai nên tránh. Cơm nguội cất tủ lạnh, không để ngoài quá 1–2 tiếng.',
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/nigerian-fried-rice-recipe/' },
       alternatives: [
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/jollof-rice/' },
         { name: 'The Modern Proper', url: 'https://themodernproper.com/coconut-fried-rice' },
+        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/jollof-rice/' },
       ],
     },
   },
@@ -3435,8 +3435,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Thịt và sách bò phải luộc chín mềm trước. Món rất cay.',
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/ayamase-stew-ofada-stew/' },
       alternatives: [
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/nigerian-chicken-stew-the-best/' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/one-pot-beef-pepper-stew/' },
+        { name: 'Low Carb Africa', url: 'https://lowcarbafrica.com/ofada-stew-ayamase-stew/' },
       ],
     },
   },

@@ -7625,8 +7625,8 @@ export const AMERICAN: Dish[] = [
       safetyNote: 'Phải đun sôi đậu ít nhất 10 phút trước khi cho vào nồi nấu chậm.',
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/my-brazilian-feijoada/' },
       alternatives: [
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/feijoada-brazilian-black-bean-stew/' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/brazilian-pork-black-bean-stew/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/black-bean-sausage-chili/' },
       ],
     },
   },
@@ -7698,8 +7698,8 @@ export const AMERICAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/slow-cooked-ropa-vieja/' },
       alternatives: [
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/carne-mechada/' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/easy-ropa-vieja-stew/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/easy-slow-cooker-chicken-ropa-vieja/' },
       ],
     },
   },
@@ -8315,7 +8315,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/golden-rice-krispies-treats.html' },
       alternatives: [
         { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/smores-rice-krispies-treats-recipe' },
-        { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/best-ever-rice-krispies-treats.html' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/oreo-rice-krispies-treats/' },
       ],
     },
   },
@@ -8385,7 +8385,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/mississippi-mud-pie.html' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mississippi-mud-pie/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/frozen-mud-pie/' },
+        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/tahini-mississippi-mud-pie' },
       ],
     },
   },
@@ -8634,8 +8634,8 @@ export const AMERICAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/king-ranch-casserole/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mexican-casserole/' },
         { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/mexican-chicken-casserole' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mexican-casserole/' },
       ],
     },
   },
@@ -9203,8 +9203,8 @@ export const AMERICAN: Dish[] = [
       safetyNote: 'Tôm hùm phải chín hẳn, thịt trắng đục. Xay súp nóng nhớ mở nút thoát hơi.',
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/lobster-bisque/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/crab-bisque/' },
         { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/crab-soup.html' },
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/bisque.html' },
       ],
     },
   },
@@ -9239,8 +9239,8 @@ export const AMERICAN: Dish[] = [
       safetyNote: 'Rã đông thịt hoàn toàn trước khi cho vào nồi nấu chậm; thịt phải chín mềm mới xé.',
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/pork-chile-verde/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/green-chile-stew/' },
         { name: 'The Modern Proper', url: 'https://themodernproper.com/chipotle-chicken-flautas' },
+        { name: 'I am a food blog', url: 'https://iamafoodblog.com/instant-pot-pork-shoulder-chile-verde/' },
       ],
     },
   },
@@ -9274,7 +9274,6 @@ export const AMERICAN: Dish[] = [
       alternatives: [
         { name: 'I am a food blog', url: 'https://iamafoodblog.com/air-fryer-taquitos/' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/pork-taquitos/' },
-        { name: 'The Modern Proper', url: 'https://themodernproper.com/chipotle-chicken-flautas' },
       ],
     },
   },
@@ -9309,7 +9308,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/sopes-recipe' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/sopes/' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/papas-con-chorizo-gorditas-recipe' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/chorizo-and-potato-gorditas/' },
       ],
     },
   },
@@ -9378,7 +9377,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/pan-de-muerto-day-of-the-dead-bread-recipe' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/pan-de-muerto/' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/easter-bread-wreath-recipe' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/day-of-the-dead-bread/' },
       ],
     },
   },
@@ -9421,8 +9420,8 @@ export const AMERICAN: Dish[] = [
       safetyNote: 'Có bia trong món; nấu cho trẻ em hoặc người kiêng cồn thì thay bằng nước dùng.',
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/carne-guisada-2/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mexican-beef/' },
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/mechadong-baka-filipino-beef-mechado/' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mexican-beef/' },
       ],
     },
   },
@@ -9458,8 +9457,8 @@ export const AMERICAN: Dish[] = [
       safetyNote: 'Phần sốt để chan phải múc riêng trước khi chạm thịt sống.',
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/instant-pot-puerto-rican-pernil/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/roasted-pork-shoulder/' },
         { name: 'I am a food blog', url: 'https://iamafoodblog.com/porchetta-recipe/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/puerto-rican-pernil-roast-pork/' },
       ],
     },
   },
@@ -9493,8 +9492,8 @@ export const AMERICAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/arroz-con-gandules-rice-with-pigeon-peas/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/black-beans-and-rice/' },
         { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/red-beans-and-rice.html' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/black-beans-and-rice/' },
       ],
     },
   },
@@ -9748,8 +9747,8 @@ export const AMERICAN: Dish[] = [
       ],
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/damper-australian-soda-bread/' },
       alternatives: [
-        { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/irish-soda-bread/' },
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/soda-bread.html' },
+        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/irish-soda-bread-recipe' },
       ],
     },
   },

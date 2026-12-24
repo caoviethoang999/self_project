@@ -6420,8 +6420,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/veal-saltimbocca/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/sage-prosciutto-chicken-saltimbocca/' },
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/saltimbocca-cutlets-gruyere-recipe' },
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/saltimbocca-alla-romana-roman-style-veal-cutlets.html' },
       ],
     },
   },
@@ -6449,8 +6449,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Penne-all-arrabbiata.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/penne-arrabbiata-with-champignon-mushrooms.html' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/arrabbiata-sauce-with-zucchini-noodles/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/penne-arrabbiata/' },
       ],
     },
   },
@@ -6518,7 +6518,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Cannelloni.html' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/cannelloni/' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/chicken-cannelloni.html' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/cheese-stuffed-cannelloni/' },
       ],
     },
   },
@@ -6581,8 +6581,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Sea-Bream-in-Crazy-Water-Orata-all-Acqua-Pazza.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/seabass-in-crazy-water.html' },
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/clam-acqua-pazza-recipe' },
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/seabass-in-crazy-water.html' },
       ],
     },
   },
@@ -6614,8 +6614,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/pumpkin-risotto.html' },
       alternatives: [
+        { name: 'Christine\'s Recipes', url: 'https://www.christinesrecipes.com/2015/11/pumpkin-prawn-risotto.html' },
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Pumpkin-and-sausage-risotto.html' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/pumpkin-and-mushroom-risotto.html' },
       ],
     },
   },
@@ -6871,8 +6871,8 @@ export const EUROPEAN: Dish[] = [
       safetyNote: 'Lòng đỏ chỉ được làm nóng bằng si-rô: nên dùng trứng thanh trùng cho trẻ nhỏ, người có thai và người già. Si-rô 121°C gây bỏng nặng.',
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/chocolate-semifreddo.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/pistachio-semifreddo.html' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/strawberry-semifreddo.html' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/tangerine-chocolate-semifreddo/' },
+        { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/nyc-kitchen-chocolate-nutella-semifreddo/' },
       ],
     },
   },
@@ -7036,8 +7036,8 @@ export const EUROPEAN: Dish[] = [
       safetyNote: 'Phải đun sôi đậu ít nhất 10 phút trước khi cho vào nồi nấu chậm.',
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/country-cassoulet/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/cassoulet-for-the-gang/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/cassoulet-for-today/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/easy-french-cassoulet/' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/fennel-cassoulet-recipe' },
       ],
     },
   },
@@ -7140,8 +7140,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/german-beef-rouladen/' },
       alternatives: [
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/german-beef-rouladen/' },
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/beef-rouladen/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/grandma-schwartz-s-rouladen/' },
       ],
     },
   },
@@ -7175,8 +7175,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/german-apple-cake/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/oma-s-apfelkuchen-grandma-s-apple-cake/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/potluck-german-apple-cake/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/apfelkuchen-german-apple-cake/' },
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Apple-cake.html' },
       ],
     },
   },
@@ -7276,7 +7276,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/tojasos-nokedli-hungarian-dumplings-with-eggs/' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/spaetzle/' },
-        { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/homemade-spatzle/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/spaetzle-dumplings/' },
       ],
     },
   },
@@ -7307,8 +7307,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/salmorejo.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/salmorejo-with-celery-crackers.html' },
         { name: 'The Modern Proper', url: 'https://themodernproper.com/gazpacho' },
+        { name: 'Gordon Ramsay', url: 'https://gordonramsay.com/gr/recipes/gazpacho/' },
       ],
     },
   },
@@ -7378,8 +7378,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/tiropita-greek-feta-cheese-pie/' },
       alternatives: [
-        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/greek-feta-cheese-triangles-recipe-tiropitakia/' },
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/alevropita-greek-feta-pie/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/tiropita/' },
       ],
     },
   },
@@ -7551,7 +7551,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/bakewell-tart-recipe/' },
       alternatives: [
         { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/british-almond-jam-tart-bakewell-tart-recipe' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/bakewell-pie-tarts/' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/korean-honey-citron-tea-bakewell-tart-recipe' },
       ],
     },
   },
@@ -7579,8 +7579,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/strawberry-elderflower-eton-mess-recipe' },
       alternatives: [
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/eton-mess-fennel-meringue-recipe' },
         { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/roasted-rhubarb-rose-eton-mess' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/mango-passion-fruit-australian-eton-mess/' },
       ],
     },
   },
@@ -7640,7 +7640,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/lemon-drizzle-cake' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/lemon-drizzle-cake/' },
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/next-level-lemon-drizzle' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/lemon-drizzle-cake-marmalade-recipe' },
       ],
     },
   },
@@ -7841,7 +7841,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/russian-garden-salad.html' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/russian-potato-salad/' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/russian-salad-with-tuna.html' },
+        { name: 'Bếp Mina', url: 'https://bepmina.vn/mon-viet/cach-lam-salad-nga/' },
       ],
     },
   },
@@ -7875,7 +7875,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/syrniki-recipe-russian-cheese-pancakes/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/syrniki.html' },
-        { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/cottage-cheese-pancakes/' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/cottage-cheese-pancakes/' },
       ],
     },
   },
@@ -7903,8 +7903,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/cheese-burek.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/burek-with-spinach-and-ricotta.html' },
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/kiymali-borek-turkish-ground-beef-and-phyllo-pie/' },
+        { name: 'Ozlem\'s Turkish Table', url: 'https://ozlemsturkishtable.com/2010/04/spinach-and-cheese-pie-ispanakli-peynirli-borek/' },
       ],
     },
   },
@@ -8226,8 +8226,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/battenberg-cake-recipe/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/almond-tea-cakes/' },
         { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/almond-tea-cakes-recipe' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/almond-tea-cakes/' },
       ],
     },
   },
@@ -8297,8 +8297,8 @@ export const EUROPEAN: Dish[] = [
       safetyNote: 'Công thức gốc giữ tâm thịt không quá 65°C cho mềm; trẻ nhỏ, người có thai nên ăn thịt chín kỹ hơn. Làm xong cất tủ lạnh.',
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Vitello-tonnato.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/tuna-sauce.html' },
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/pork-tuna-sauce-recipe' },
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/tuna-sauce.html' },
       ],
     },
   },
@@ -8500,7 +8500,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/prune-flan-far-breton.html' },
       alternatives: [
         { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/cherry-clafoutis.html' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/peach-clafoutis.html' },
+        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/cherry-clafouti-recipe' },
       ],
     },
   },
@@ -8572,8 +8572,8 @@ export const EUROPEAN: Dish[] = [
       safetyNote: 'Mật ong không dùng cho trẻ dưới 1 tuổi. Bánh kem sữa phải nướng chín hẳn và cất tủ lạnh.',
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/galaktoboureko/' },
       alternatives: [
-        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/bougatsa/' },
         { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/portokalopita-greek-orange-cake/' },
+        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/bougatsa/' },
       ],
     },
   },

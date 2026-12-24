@@ -61,6 +61,12 @@ describe('ResultCard', () => {
     expect(within(refs).getByRole('link', { name: 'VnExpress' })).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('nhiều bài cùng một trang → đánh số để không giống link bị lặp', () => {
+    const r = BASE.recipe!;
+    show({ ...BASE, recipe: { ...r, source: { name: 'Cooky', url: 'https://www.cooky.vn/1' }, alternatives: [{ name: 'Cooky', url: 'https://www.cooky.vn/2' }, { name: 'VnExpress', url: 'https://vnexpress.net/x' }, { name: 'Cooky', url: 'https://www.cooky.vn/3' }] } });
+    expect(within(screen.getByRole('list', { name: 'Tham khảo thêm' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Cooky (bài 2)', 'VnExpress', 'Cooky (bài 3)']);
+  });
+
   it('không dùng tủ lạnh → không lặp lại nguyên liệu chính phía trên công thức', () => {
     show(BASE);
     expect(screen.queryByRole('list', { name: 'Nguyên liệu chính' })).toBeNull();

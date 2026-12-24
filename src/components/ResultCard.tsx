@@ -19,6 +19,9 @@ export function ResultCard({ match, byId, onRespin }: Props) {
   const q = encodeURIComponent(`cách làm ${dish.name}`);
   const [brokenImage, setBrokenImage] = useState<string | null>(null);
   const showImage = dish.image && brokenImage !== dish.id;
+  const siteNames = [dish.recipe?.source?.name, ...(dish.recipe?.alternatives ?? []).map((a) => a.name)];
+  /** số thứ tự của bài thứ i trong "Tham khảo thêm" trên cùng một trang */
+  const nth = (i: number) => siteNames.slice(0, i + 2).filter((n) => n === siteNames[i + 1]).length;
   const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
   return (
@@ -104,10 +107,11 @@ export function ResultCard({ match, byId, onRespin }: Props) {
             <div className="refs">
               <h4 id="refs-title">Tham khảo thêm</h4>
               <ul aria-labelledby="refs-title">
-                {dish.recipe.alternatives.map((a) => (
+                {dish.recipe.alternatives.map((a, i) => (
                   <li key={a.url}>
                     <a href={a.url} {...ext}>
                       {a.name}
+                      {nth(i) > 1 && ` (bài ${nth(i)})`}
                     </a>
                   </li>
                 ))}

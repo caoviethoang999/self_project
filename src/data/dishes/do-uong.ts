@@ -873,8 +873,8 @@ export const DRINKS: Dish[] = [
       ],
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/strawberry-milkshake.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/banana-milkshake.html' },
         { name: 'Pinch of Yum', url: 'https://pinchofyum.com/autumn-glow-milkshake' },
+        { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/5-easy-milkshake-recipes/' },
       ],
     },
   },
@@ -1746,7 +1746,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/daiquiri/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/daiquiri.html' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/frozen-strawberry-daiquiri/' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/salted-mango-daiquiri-recipe' },
       ],
     },
   },
@@ -1774,7 +1774,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/peach-bellini/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/granita-bellini.html' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mango-bellini/' },
+        { name: 'Love and Lemons', url: 'https://www.loveandlemons.com/bellini-recipe/' },
       ],
     },
   },
@@ -1799,7 +1799,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mimosa/' },
       alternatives: [
         { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/grand-mimosas.html' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/champagne-cocktail/' },
+        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Mimosa-Cocktail.html' },
       ],
     },
   },
@@ -1885,7 +1885,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/caipirinha/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/caipirinha.html' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mojito/' },
+        { name: 'Love and Lemons', url: 'https://www.loveandlemons.com/skinny-caipirinhas/' },
       ],
     },
   },
@@ -1940,7 +1940,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'I am a food blog', url: 'https://iamafoodblog.com/manhattan/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/manhattan.html' },
-        { name: 'I am a food blog', url: 'https://iamafoodblog.com/old-fashioned/' },
+        { name: 'Love and Lemons', url: 'https://www.loveandlemons.com/manhattan-cocktail/' },
       ],
     },
   },
@@ -2063,7 +2063,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/korean-cinnamon-ginger-punch-sujeonggwa/' },
       alternatives: [
         { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/sikhye-rice-punch/' },
-        { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/korean-rice-punch-recipe-sikhye/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/korean-cinnamon-punch-sujeonggwa/' },
       ],
     },
   },
@@ -2121,7 +2121,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/tom-collins/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/gin-fizz.html' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/gin-fizz/' },
+        { name: 'Love and Lemons', url: 'https://www.loveandlemons.com/tom-collins-cocktail/' },
       ],
     },
   },
@@ -2263,8 +2263,8 @@ export const DRINKS: Dish[] = [
       safetyNote: 'Đồ uống có cồn: không dành cho người dưới 18 tuổi, người có thai và người lái xe.',
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/michelada/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/bloody-mary/' },
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/bloody-mary-gazpacho.html' },
+        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/bloody-mary/' },
       ],
     },
   },

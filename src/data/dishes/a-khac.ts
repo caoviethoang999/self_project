@@ -380,7 +380,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/beef-seaweed-soup/' },
       alternatives: [
         { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/miyeok-guk-beef-seaweed-soup/' },
-        { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/miyeok-guk-seaweed-soup/' },
+        { name: 'Món Ngon Mỗi Ngày', url: 'https://monngonmoingay.com/canh-rong-bien-thit-bo/' },
       ],
     },
   },
@@ -1988,7 +1988,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/samgyetang/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/samgyetang-ginseng-chicken-soup/' },
-        { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/spicy-korean-chicken-soup/' },
+        { name: 'Christine\'s Recipes', url: 'https://www.christinesrecipes.com/2017/07/ginseng-goji-chicken-soup.html' },
       ],
     },
   },
@@ -2320,7 +2320,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/sinigang-na-baboy/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/fish-sinigang/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/pork-sinigang-na-baboy-recipe/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/sinigang-na-baboy/' },
       ],
     },
   },
@@ -2817,7 +2817,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/taiwanese-beef-noodle-soup/' },
       alternatives: [
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/instant-pot-taiwanese-beef-noodle-soup/' },
-        { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/beef-shank-noodle-soup/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/taiwanese-beef-noodles/' },
       ],
     },
   },
@@ -6335,7 +6335,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/mapo-eggplant/' },
       alternatives: [
         { name: 'I am a food blog', url: 'https://iamafoodblog.com/honey-garlic-eggplant-recipe/' },
-        { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/chinese-eggplant-with-garlic-sauce/' },
+        { name: 'Viet World Kitchen', url: 'https://www.vietworldkitchen.com/blog/2023/01/spicy-eggplant-with-garlic-sauce.html' },
       ],
     },
   },
@@ -6729,7 +6729,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/salt-and-pepper-squid/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/easy-calamari-recipe/' },
-        { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/spicy-squid-stir-fry/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/salt-and-pepper-squid/' },
       ],
     },
   },
@@ -7504,7 +7504,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/pork-sisig/' },
       alternatives: [
         { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/pork-sisig/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/tuna-sisig/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/sisig/' },
       ],
     },
   },
@@ -7533,7 +7533,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/lechon-kawali/' },
       alternatives: [
         { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/lechon-kawali-recipe/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/filipino-lechon-kawali/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/lechon-kawali/' },
       ],
     },
   },
@@ -7563,8 +7563,8 @@ export const ASIAN: Dish[] = [
       ],
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/bicol-express/' },
       alternatives: [
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/bicol-express/' },
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/crispy-bicol-express/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/chicken-bicol-express/' },
       ],
     },
   },
@@ -7602,8 +7602,8 @@ export const ASIAN: Dish[] = [
       ],
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/beef-kaldereta/' },
       alternatives: [
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/beef-kaldereta/' },
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/caldereta/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/batangas-kaldereta/' },
       ],
     },
   },
@@ -7636,8 +7636,8 @@ export const ASIAN: Dish[] = [
       ],
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/basic-chicken-afritada/' },
       alternatives: [
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/chicken-afritada/' },
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/chicken-afritada-recipe/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/easy-afritada/' },
       ],
     },
   },
@@ -7672,7 +7672,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/chicken-tinola/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/chicken-tinola/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/pork-tinola/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/chicken-tinola/' },
       ],
     },
   },
@@ -7707,8 +7707,8 @@ export const ASIAN: Dish[] = [
       ],
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/how-to-cook-filipino-chicken-arroz-caldo/' },
       alternatives: [
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/yellow-arroz-caldo-recipe/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/rotisserie-chicken-arroz-caldo-recipe/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/chicken-arroz-caldo-rice-porridge/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/arroz-caldo-rice-porridge/' },
       ],
     },
   },
@@ -7737,7 +7737,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/tortang-talong/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/basic-tortang-talong-recipe/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/tortang-talong-with-ground-pork-recipe/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/tortang-talong-eggplant-omelette/' },
       ],
     },
   },
@@ -7769,7 +7769,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/bistek-filipino-beef-steak/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/bistek-silog/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/chicken-bistek/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/bistek/' },
       ],
     },
   },
@@ -7802,8 +7802,8 @@ export const ASIAN: Dish[] = [
       ],
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/tapsilog-recipe/' },
       alternatives: [
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/tapsilog-tapsi-tapa/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/coca-cola-beef-tapa/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/beef-tapa-recipe/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/filipino-beef-tapa-tapsilog/' },
       ],
     },
   },
@@ -7843,7 +7843,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/pancit-palabok/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/pancit-palabok-recipe/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/easy-palabok/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/pancit-palabok-made-easy/' },
       ],
     },
   },
@@ -7873,7 +7873,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/biko-filipino-rice-cake/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/how-to-make-biko-with-latik/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/ube-biko-recipe/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/biko-recipe-filipino-rice-cake/' },
       ],
     },
   },
@@ -7902,7 +7902,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/puto-filipino-steamed-rice-cakes/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/cheese-puto-recipe/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/butter-puto/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/puto-recipe/' },
       ],
     },
   },
@@ -7960,8 +7960,8 @@ export const ASIAN: Dish[] = [
       ],
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/maja-blanca-recipe/' },
       alternatives: [
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/creamy-mais-maja-blanca/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/shared-recipe-maja-blanca/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/maja-blanca-coconut-milk-pudding-with-corn/' },
+        { name: 'Pinch of Yum', url: 'https://pinchofyum.com/sweet-corn-maja' },
       ],
     },
   },
@@ -7991,7 +7991,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/kaya-toast-malaysian-toast-with-coconut-jam/' },
       alternatives: [
         { name: 'I am a food blog', url: 'https://iamafoodblog.com/kaya-toast-coconut-jam-on-toast-recipe/' },
-        { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/kaya-jam-chinese-heritage-cooking/' },
+        { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/kaya-pandan-coconut-egg-jam/' },
       ],
     },
   },
@@ -8093,7 +8093,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/crying-tiger-rib-eye-steaks-recipe' },
       alternatives: [
         { name: 'The Modern Proper', url: 'https://themodernproper.com/steak-salad-with-thai-dressing' },
-        { name: 'The Modern Proper', url: 'https://themodernproper.com/thai-steak-lettuce-cups' },
+        { name: 'Viet World Kitchen', url: 'https://www.vietworldkitchen.com/blog/2020/08/crying-tiger-grilled-beef-recipe-suea-ronghai.html' },
       ],
     },
   },
@@ -8135,7 +8135,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/yukgaejang-spicy-beef-soup-vegetables/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/yukgaejang/' },
-        { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/dakgaejang-spicy-chicken-soup-scallions/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/korean-spicy-beef-soup-yukgaejang-2/' },
       ],
     },
   },
@@ -8167,7 +8167,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/seolleongtang-beef-bone-soup/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/seolleongtang-ox-bone-soup/' },
-        { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/ox-tail-bone-marrow-soup/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/korean-milky-beef-bone-soup-seolleongtang/' },
       ],
     },
   },
@@ -8231,8 +8231,8 @@ export const ASIAN: Dish[] = [
       safetyNote: 'Dùng hộp sạch và mở nắp cẩn thận vì khi lên men có khí.',
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/kkakdugi-cubed-radish-kimchi/' },
       alternatives: [
-        { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/oi-kimchi-cucumber-kimchi-and-blog/' },
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/radish-kimchi/' },
+        { name: 'CiCi Li', url: 'https://cicili.tv/korean-cubed-radish-kimchi-recipe/' },
       ],
     },
   },
@@ -8303,7 +8303,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/oi-sobagi-stuffed-cucumber-kimchi/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/cucumber-kimchi/' },
-        { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/oi-kimchi-cucumber-kimchi-and-blog/' },
+        { name: 'Vicky Pham', url: 'https://vickypham.com/blog/quick-cucumber-kimchi/' },
       ],
     },
   },
@@ -8398,7 +8398,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/hobakjuk-kabocha-porridge-and-winners/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/korean-pumpkin-porridge/' },
-        { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/danpatjuk/' },
+        { name: 'CiCi Li', url: 'https://cicili.tv/pumpkin-rice-porridge-recipe/' },
       ],
     },
   },
@@ -8431,7 +8431,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/patbingsu/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/bingsu-korean-shaved-ice/' },
-        { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/mango-shaved-ice/' },
+        { name: 'Savoury Days', url: 'https://www.savourydays.com/cach-lam-bingsu-xoi-xoai/' },
       ],
     },
   },
@@ -8608,7 +8608,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Okonomi Kitchen', url: 'https://www.okonomikitchen.com/kinpira-renkon/' },
       alternatives: [
         { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/kinpira-gobo/' },
-        { name: 'Okonomi Kitchen', url: 'https://www.okonomikitchen.com/kinpira-gobo-braised-burdock-root/' },
+        { name: 'Viet World Kitchen', url: 'https://www.vietworldkitchen.com/blog/2015/10/burdock-kinpira-gobo.html' },
       ],
     },
   },
@@ -8643,7 +8643,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/tsukune/' },
       alternatives: [
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/chicken-meatballs-tsukune/' },
-        { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/yakitori-chicken/' },
+        { name: 'Viet World Kitchen', url: 'https://www.vietworldkitchen.com/blog/2019/09/japanese-chicken-meatballs-recipe-tsukune.html' },
       ],
     },
   },
@@ -8807,7 +8807,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/takikomi/' },
       alternatives: [
         { name: 'Okonomi Kitchen', url: 'https://www.okonomikitchen.com/vegan-takikomi-gohan/' },
-        { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/hijiki-gohan/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/japanese-mixed-rice-in-rice-cooker-takikomi-gohan/' },
       ],
     },
   },
@@ -8973,7 +8973,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/scallion-oil-noodle/' },
       alternatives: [
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/shanghai-scallion-oil-noodles/' },
-        { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/sesame-noodles/' },
+        { name: 'Wok & Kin', url: 'https://www.wokandkin.com/scallion-oil-noodles/' },
       ],
     },
   },
@@ -9006,7 +9006,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/three-cup-chicken/' },
       alternatives: [
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/instant-pot-three-cup-chicken/' },
-        { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/thai-basil-chicken/' },
+        { name: 'CiCi Li', url: 'https://cicili.tv/three-cup-chicken-recipe/' },
       ],
     },
   },
@@ -9146,8 +9146,8 @@ export const ASIAN: Dish[] = [
       safetyNote: 'Gà phải chín hẳn, không còn màu hồng. Không để dầu nóng không có người trông.',
       source: { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/chicken-nanban/' },
       alternatives: [
-        { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/karaage/' },
         { name: 'Okonomi Kitchen', url: 'https://www.okonomikitchen.com/karaage/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/japanese-chicken-nanban-with-tartar-sauce/' },
       ],
     },
   },
@@ -9364,8 +9364,8 @@ export const ASIAN: Dish[] = [
       safetyNote: 'Thịt heo và gan phải chín hẳn, không còn màu hồng ở giữa.',
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/pork-menudo-recipe/' },
       alternatives: [
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/menudo-recipe/' },
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/easy-pork-afritada/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/caldereta/' },
       ],
     },
   },
@@ -9394,7 +9394,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/ube-halaya-recipe/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/simple-ube-halaya-recipe/' },
-        { name: 'Hungry Huy', url: 'https://www.hungryhuy.com/ube-cake/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/ube-halaya-recipe-purple-yam-jam/' },
       ],
     },
   },
@@ -9428,7 +9428,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/laing/' },
       alternatives: [
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/kale-laing-recipe' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/pork-and-kangkong-guisado/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/authentic-laing-recipe-taro-leaves-coconut-milk/' },
       ],
     },
   },
@@ -9540,7 +9540,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/air-fryer-crispy-pata/' },
       alternatives: [
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/braised-pork-hock-pressure-cooker/' },
-        { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/instant-pot-crispy-pork-belly/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/crispy-pata/' },
       ],
     },
   },
@@ -9580,7 +9580,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/mechadong-baka-filipino-beef-mechado/' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/chicken-mechado/' },
-        { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/braised-beef-recipe/' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/beef-mechado/' },
       ],
     },
   },
@@ -9681,7 +9681,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/giant-ensaymada-recipe' },
       alternatives: [
         { name: 'Panlasang Pinoy', url: 'https://panlasangpinoy.com/filipino-pastry-bread-baking-ensemada-ensaimada-ensaymada-recipe/' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/brioche-buns-recipe' },
+        { name: 'Foxy Folksy', url: 'https://www.foxyfolksy.com/ensaymada-recipe/' },
       ],
     },
   },
@@ -9946,7 +9946,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/steamed-ribs-in-black-bean-sauce/' },
       alternatives: [
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/pressure-cooker-spare-ribs-black-bean-sauce/' },
-        { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/moms-best-braised-pork-spare-ribs/' },
+        { name: 'Wok & Kin', url: 'https://www.wokandkin.com/steamed-pork-spare-ribs-with-black-bean-sauce/' },
       ],
     },
   },
@@ -10205,8 +10205,8 @@ export const ASIAN: Dish[] = [
       safetyNote: 'Hijiki có thể chứa asen vô cơ: ngâm, đổ nước ngâm và chỉ ăn thỉnh thoảng; trẻ nhỏ và người có thai nên thay bằng rong biển khác.',
       source: { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/hijiki-gohan/' },
       alternatives: [
-        { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/takikomi/' },
         { name: 'Okonomi Kitchen', url: 'https://www.okonomikitchen.com/vegan-takikomi-gohan/' },
+        { name: 'Chopstick Chronicles', url: 'https://www.chopstickchronicles.com/takikomi/' },
       ],
     },
   },
@@ -10242,7 +10242,7 @@ export const ASIAN: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/nokdujeon-savory-mung-bean-pancakes/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/bindaetteok/' },
-        { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/kimchi-pancakes/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/korean-mung-bean-pancake-bin-dae-tteok/' },
       ],
     },
   },
@@ -10309,8 +10309,8 @@ export const ASIAN: Dish[] = [
       ],
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/myulchi-bokkeum-stir-fried-anchovies/' },
       alternatives: [
-        { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/eomuk-bokkem-stir-fried-fish-cake/' },
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/jangjorim-soy-braised-beef/' },
+        { name: 'Asian Inspirations', url: 'https://asianinspirations.com.au/recipes/stir-fried-anchovies-myulchi-bokkeum/' },
       ],
     },
   },
