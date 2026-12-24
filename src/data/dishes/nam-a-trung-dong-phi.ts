@@ -1943,7 +1943,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/vada-pav-recipe' },
       alternatives: [
         { name: 'Swasthi\'s Recipes', url: 'https://www.indianhealthyrecipes.com/vada-pav-recipe/' },
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/batata-vada-coriander-chutney-recipe' },
+        { name: 'Dassana\'s Veg Recipes', url: 'https://www.vegrecipesofindia.com/vada-pav-how-to-make-wada-pav/' },
       ],
     },
   },
@@ -2015,7 +2015,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/sada-pulao-recipe' },
       alternatives: [
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/jeera-pulao-indian-cumin-rice/' },
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/narangi-pulao-recipe' },
+        { name: 'Whisk Affair', url: 'https://www.whiskaffair.com/shahi-pulao/' },
       ],
     },
   },
@@ -2048,7 +2048,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/rice-kheer-recipe/' },
       alternatives: [
         { name: 'Swasthi\'s Recipes', url: 'https://www.indianhealthyrecipes.com/rice-kheer-recipe-chawal-ki-kheer/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/article/how-to-make-rice-kheer/' },
+        { name: 'Dassana\'s Veg Recipes', url: 'https://www.vegrecipesofindia.com/rice-kheer-recipe-chawal-ki-kheer/' },
       ],
     },
   },
@@ -2230,8 +2230,8 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       safetyNote: 'Đậu phải hấp chín hẳn đến giữa bánh, không ăn khi còn sống.',
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/make-moin-moin-moi-moi/' },
       alternatives: [
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/oven-baked-moin-moin-recipe/' },
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/make-better-moin-moin-moi-moi/' },
+        { name: 'Yummy Medley', url: 'https://www.yummymedley.com/moi-moi-steamed-black-eyed-peas-pudding/' },
+        { name: 'Chef\'s Pencil', url: 'https://www.chefspencil.com/nigerian-moi-moi/' },
       ],
     },
   },
@@ -2303,7 +2303,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/mujadara-green-lentils-recipe' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/rice-and-lentils.html' },
-        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/mujadara-bulgur-wheat-brown-lentils-recipe' },
+        { name: 'The Mediterranean Dish', url: 'https://www.themediterraneandish.com/mujadara-lentils-and-rice/' },
       ],
     },
   },
@@ -2346,7 +2346,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/chicken-maqluba-recipe-upside-down-rice/' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/maqluba/' },
-        { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/easy-chicken-biryani-recipe/' },
+        { name: 'Feel Good Foodie', url: 'https://feelgoodfoodie.net/recipe/maqluba/' },
       ],
     },
   },
@@ -2546,7 +2546,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/matzo-ball-soup.html' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/matzo-ball-soup/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/chicken-matzo-ball-soup/' },
+        { name: 'Food Network', url: 'https://www.foodnetwork.com/recipes/ina-garten/chicken-soup-with-matzo-balls-5126647' },
       ],
     },
   },
@@ -2655,7 +2655,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/rasmalai' },
       alternatives: [
         { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/gulab-jamun-recipe' },
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/rasgulla' },
+        { name: 'Swasthi\'s Recipes', url: 'https://www.indianhealthyrecipes.com/rasmalai-recipe-easy-rasmalai-in-10-mins-diwali-recipes/' },
       ],
     },
   },
@@ -2995,7 +2995,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/east-african-pilau/' },
       alternatives: [
         { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/morassa-polow-ba-morgh-bejewelled-saffron-chicken-pilau' },
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/chicken-biryani-recipe/' },
+        { name: 'The Standard (Kenya)', url: 'https://www.standardmedia.co.ke/evewoman/living/article/2001505070/easy-recipe-authentic-swahili-beef-pilau' },
       ],
     },
   },
@@ -3061,7 +3061,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/jalebi-recipe' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/gulab-jamun-recipe/' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/gulab-jamun-recipe' },
+        { name: 'Dassana\'s Veg Recipes', url: 'https://www.vegrecipesofindia.com/jalebi-recipe-how-to-make-jalebi/' },
       ],
     },
   },
@@ -3142,7 +3142,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/chicken-dopiaza' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/vietnamese-chicken-curry/' },
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/chicken-dhansak' },
+        { name: 'The Curry Guy', url: 'https://greatcurryrecipes.net/2011/12/13/how-to-make-restaurant-style-chicken-do-pyaza/' },
       ],
     },
   },
@@ -3183,7 +3183,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/chicken-dhansak' },
       alternatives: [
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/instant-pot-lentil-curry/' },
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/easy-peasy-lentil-curry' },
+        { name: 'Kitchen Sanctuary', url: 'https://www.kitchensanctuary.com/chicken-dhansak/' },
       ],
     },
   },
@@ -3364,7 +3364,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/akara-acaraje/' },
       alternatives: [
         { name: 'Pressure Cook Recipes', url: 'https://www.pressurecookrecipes.com/instant-pot-black-eyed-peas/' },
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/black-eyed-peas-salad/' },
+        { name: 'Yummy Medley', url: 'https://www.yummymedley.com/akara-west-african-fritters/' },
       ],
     },
   },
@@ -3402,7 +3402,7 @@ export const SOUTH_ASIA_MIDEAST_AFRICA: Dish[] = [
       source: { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/nigerian-fried-rice-recipe/' },
       alternatives: [
         { name: 'The Modern Proper', url: 'https://themodernproper.com/coconut-fried-rice' },
-        { name: 'Chef Lola\'s Kitchen', url: 'https://cheflolaskitchen.com/jollof-rice/' },
+        { name: 'Chef\'s Pencil', url: 'https://www.chefspencil.com/nigerian-fried-rice/' },
       ],
     },
   },

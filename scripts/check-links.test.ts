@@ -9,8 +9,33 @@ const urls = [
   ),
 ];
 
-// Trang này từ chối (406) yêu cầu tự động, nên không gọi; phải mở tay để kiểm tra.
-const REFUSES_AUTOMATION = new Set(['www.loveandlemons.com']);
+// Các trang này từ chối yêu cầu tự động (403/406 hoặc robots.txt), nên không gọi; phải mở tay để kiểm tra.
+const REFUSES_AUTOMATION = new Set([
+  'www.loveandlemons.com',
+  'feelgoodfoodie.net',
+  'grandbaby-cakes.com',
+  'leitesculinaria.com',
+  'realgreekrecipes.com',
+  'redhousespice.com',
+  'sallysbakingaddiction.com',
+  'www.chilipeppermadness.com',
+  'www.daringgourmet.com',
+  'www.deliciousmagazine.co.uk',
+  'www.foodnetwork.com',
+  'www.justonecookbook.com',
+  'www.kawalingpinoy.com',
+  'www.kitchensanctuary.com',
+  'www.maangchi.com',
+  'www.recipetineats.com',
+  'www.saveur.com',
+  'www.sbs.com.au',
+  'www.skinnytaste.com',
+  'www.texasmonthly.com',
+  'www.themediterraneandish.com',
+  'www.vegrecipesofindia.com',
+  'www.whiskaffair.com',
+  'www.williams-sonoma.com',
+]);
 const PER_HOST = 3;
 
 const byHost = new Map<string, string[]>();

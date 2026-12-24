@@ -7626,7 +7626,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/my-brazilian-feijoada/' },
       alternatives: [
         { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/feijoada-brazilian-black-bean-stew/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/brazilian-pork-black-bean-stew/' },
+        { name: 'delicious. magazine', url: 'https://www.deliciousmagazine.co.uk/recipes/feijoada-brazilian-pork-and-bean-stew/' },
       ],
     },
   },
@@ -7699,7 +7699,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/slow-cooked-ropa-vieja/' },
       alternatives: [
         { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/carne-mechada/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/easy-ropa-vieja-stew/' },
+        { name: 'Chili Pepper Madness', url: 'https://www.chilipeppermadness.com/chili-pepper-recipes/beef/ropa-vieja-cuban-shredded-beef/' },
       ],
     },
   },
@@ -7792,7 +7792,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/fairy-bread/' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/fairy-bread/' },
-        { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/boterham-met-hagelslag-dutch-bread-with-sprinkles/' },
+        { name: 'Saveur', url: 'https://www.saveur.com/article/recipes/hundreds-and-thousands-sandwich' },
       ],
     },
   },
@@ -7912,7 +7912,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/shrimp-etouffee/' },
       alternatives: [
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/shrimp-etouffee/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/crawfish-etouffee/' },
+        { name: 'Grandbaby Cakes', url: 'https://grandbaby-cakes.com/shrimp-etouffee/' },
       ],
     },
   },
@@ -7948,7 +7948,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/muffuletta/' },
       alternatives: [
         { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/muffuletta-sandwich' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/italian-muffuletta/' },
+        { name: 'Saveur', url: 'https://www.saveur.com/article/Recipes/Muffuletta-Sandwich' },
       ],
     },
   },
@@ -8119,7 +8119,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'The Modern Proper', url: 'https://themodernproper.com/chicken-divan' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/chicken-divan/' },
-        { name: 'The Modern Proper', url: 'https://themodernproper.com/low-carb-chicken-divan' },
+        { name: 'Skinnytaste', url: 'https://www.skinnytaste.com/chicken-divan/' },
       ],
     },
   },
@@ -8186,7 +8186,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/nanaimo-bars-recipe' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/nanaimo-bars/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/chocolaty-nanaimo-bars/' },
+        { name: 'Saveur', url: 'https://www.saveur.com/article/Recipes/Classic-Nanaimo-Bars/' },
       ],
     },
   },
@@ -8286,7 +8286,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/funnel-cakes/' },
       alternatives: [
         { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/funnel-cakes-recipe' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/traditional-funnel-cakes/' },
+        { name: 'Sally\'s Baking Addiction', url: 'https://sallysbakingaddiction.com/homemade-funnel-cakes/' },
       ],
     },
   },
@@ -8635,7 +8635,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/king-ranch-casserole/' },
       alternatives: [
         { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/mexican-chicken-casserole' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mexican-casserole/' },
+        { name: 'Texas Monthly', url: 'https://www.texasmonthly.com/recipe/king-ranch-casserole/' },
       ],
     },
   },
@@ -8793,7 +8793,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/pecan-pralines.html' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/maple-pralines/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/pecan-brittle/' },
+        { name: 'Saveur', url: 'https://www.saveur.com/story/recipes/new-orleans-style-pralines' },
       ],
     },
   },
@@ -8945,7 +8945,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/coxinha-brazilian-arancini.html' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/chicken-croquettes/' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/chicken-and-pea-croquettes.html' },
+        { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/coxinha-recipe' },
       ],
     },
   },
@@ -9421,7 +9421,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/carne-guisada-2/' },
       alternatives: [
         { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/mechadong-baka-filipino-beef-mechado/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/mexican-beef/' },
+        { name: 'Homesick Texan', url: 'https://www.homesicktexan.com/carne-guisada-tex-mex-stew/' },
       ],
     },
   },
@@ -9493,7 +9493,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/arroz-con-gandules-rice-with-pigeon-peas/' },
       alternatives: [
         { name: 'Once Upon a Chef', url: 'https://www.onceuponachef.com/recipes/red-beans-and-rice.html' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/black-beans-and-rice/' },
+        { name: 'Food Network', url: 'https://www.foodnetwork.com/recipes/food-network-kitchen/arroz-con-gandules-21409622' },
       ],
     },
   },
@@ -9718,7 +9718,7 @@ export const AMERICAN: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/anzac-biscuits-recipe' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/coconut-oat-cookies/' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/gluten-free-triple-chunk-oatmeal-coconut-cookie-bars-recipe' },
+        { name: 'RecipeTin Eats', url: 'https://www.recipetineats.com/anzac-biscuits-golden-oatmeal-cookies/' },
       ],
     },
   },

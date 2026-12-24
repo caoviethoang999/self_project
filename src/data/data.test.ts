@@ -139,7 +139,8 @@ describe('dữ liệu', () => {
     expect(bad).toEqual([]);
   });
 
-  it('món có alternatives: 2–3 link https, khác nguồn chính và khác nhau', () => {
+  it('món có alternatives: 2–3 link https, mỗi link một trang khác nhau, khác cả nguồn chính', () => {
+    const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     const bad = DISHES.filter((d) => {
       const alts = d.recipe?.alternatives;
       if (!alts) return false;
@@ -148,8 +149,7 @@ describe('dữ liệu', () => {
         alts.length < 2 || alts.length > 3 ||
         !urls.every((u) => u.startsWith('https://')) ||
         !alts.every((a) => a.name.trim()) ||
-        new Set(urls).size !== urls.length ||
-        urls.includes(d.recipe!.source?.url ?? '')
+        new Set([d.recipe!.source!.url, ...urls].map(site)).size !== urls.length + 1
       );
     }).map((d) => d.id);
     expect(bad).toEqual([]);

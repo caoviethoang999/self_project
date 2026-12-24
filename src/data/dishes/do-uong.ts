@@ -1858,7 +1858,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/pisco-sour/' },
       alternatives: [
         { name: 'The Modern Proper', url: 'https://themodernproper.com/grapefruit-pisco-sour-with-orange-bitters' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/whiskey-sour/' },
+        { name: 'Difford\'s Guide', url: 'https://www.diffordsguide.com/cocktails/recipe/1563/pisco-sour' },
       ],
     },
   },
@@ -2033,7 +2033,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Korean Bapsang', url: 'https://www.koreanbapsang.com/sikhye-rice-punch/' },
       alternatives: [
         { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/korean-rice-punch-recipe-sikhye/' },
-        { name: 'Beyond Kimchee', url: 'https://www.beyondkimchee.com/korean-cinnamon-ginger-punch-sujeonggwa/' },
+        { name: 'Maangchi', url: 'https://www.maangchi.com/recipe/sikhye' },
       ],
     },
   },
@@ -2264,7 +2264,7 @@ export const DRINKS: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/michelada/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/bloody-mary-gazpacho.html' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/bloody-mary/' },
+        { name: 'Leite\'s Culinaria', url: 'https://leitesculinaria.com/80976/recipes-michelada.html' },
       ],
     },
   },

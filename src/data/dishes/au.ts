@@ -6550,7 +6550,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/peperonata-pepper-and-onion-stew.html' },
       alternatives: [
         { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/peperonata' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Pasta-peperonata-Italian-pepper-sauce.html' },
+        { name: 'The Mediterranean Dish', url: 'https://www.themediterraneandish.com/peperonata-recipe/' },
       ],
     },
   },
@@ -6582,7 +6582,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Sea-Bream-in-Crazy-Water-Orata-all-Acqua-Pazza.html' },
       alternatives: [
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/clam-acqua-pazza-recipe' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/seabass-in-crazy-water.html' },
+        { name: 'delicious. magazine', url: 'https://www.deliciousmagazine.co.uk/recipes/pesce-allacqua-pazza-fish-cooked-in-crazy-water/' },
       ],
     },
   },
@@ -6615,7 +6615,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/pumpkin-risotto.html' },
       alternatives: [
         { name: 'Christine\'s Recipes', url: 'https://www.christinesrecipes.com/2015/11/pumpkin-prawn-risotto.html' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Pumpkin-and-sausage-risotto.html' },
+        { name: 'RecipeTin Eats', url: 'https://www.recipetineats.com/baked-pumpkin-risotto/' },
       ],
     },
   },
@@ -6775,7 +6775,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Torta-della-nonna-custard-pie.html' },
       alternatives: [
         { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/torta-della-nonna-recipe-italian-grandmothers-cake/' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/pasticciotti.html' },
+        { name: 'Great Italian Chefs', url: 'https://www.greatitalianchefs.com/recipes/torta-della-nonna-recipe' },
       ],
     },
   },
@@ -6809,7 +6809,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Almond-crumble-Sbrisolona.html' },
       alternatives: [
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/sbrisolona-recipe' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Cherry-crumble.html' },
+        { name: 'Saveur', url: 'https://www.saveur.com/article/Recipes/Crumbly-Almond-Cake' },
       ],
     },
   },
@@ -7107,8 +7107,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/old-world-sauerbraten/' },
       alternatives: [
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/german-sauerbraten/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/easy-sauerbraten/' },
+        { name: 'The Daring Gourmet', url: 'https://www.daringgourmet.com/authentic-german-sauerbraten/' },
+        { name: 'Food Network', url: 'https://www.foodnetwork.com/recipes/sauerbraten1-2131081' },
       ],
     },
   },
@@ -7141,7 +7141,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/german-beef-rouladen/' },
       alternatives: [
         { name: 'Curious Cuisiniere', url: 'https://www.curiouscuisiniere.com/german-beef-rouladen/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/beef-rouladen/' },
+        { name: 'The Daring Gourmet', url: 'https://www.daringgourmet.com/rouladen-recipe/' },
       ],
     },
   },
@@ -7215,7 +7215,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/bienenstich-bee-sting-cake-recipe' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/bee-sting-cake/' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/pro/formulas/bienenstich-bee-sting' },
+        { name: 'Smitten Kitchen', url: 'https://smittenkitchen.com/2013/04/bee-sting-cake/' },
       ],
     },
   },
@@ -7345,7 +7345,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/greek-spinach-rice-recipe-spanakorizo/' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/spinach-rice/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/slow-cooker-spinach-rice/' },
+        { name: 'The Mediterranean Dish', url: 'https://www.themediterraneandish.com/spanakorizo-greek-spinach-rice/' },
       ],
     },
   },
@@ -7414,8 +7414,8 @@ export const EUROPEAN: Dish[] = [
       ],
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/beef-stifado-mosharaki-stifado/' },
       alternatives: [
-        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/lamb-stifado-recipe-greek-lamb-stew/' },
-        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/greek-beef-stew-redenned-moshari-kokkinisto/' },
+        { name: 'The Mediterranean Dish', url: 'https://www.themediterraneandish.com/stifado-greek-beef-stew/' },
+        { name: 'Real Greek Recipes', url: 'https://realgreekrecipes.com/stifado/' },
       ],
     },
   },
@@ -7457,7 +7457,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/melomakarona-greek-christmas-honey-cookies/' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/melomakarona/' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/greek-holiday-cookies/' },
+        { name: 'SBS Food', url: 'https://www.sbs.com.au/food/recipe/honey-cookies-with-walnuts/xhvqrwkuz' },
       ],
     },
   },
@@ -7488,7 +7488,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/kourabiedes-greek-christmas-butter-cookies/' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/kourabiedes-greek-butter-cookies/' },
-        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/kourabiedes-with-ouzo-kourabiethes/' },
+        { name: 'delicious. magazine', url: 'https://www.deliciousmagazine.co.uk/recipes/kourabiedes-greek-almond-biscuits/' },
       ],
     },
   },
@@ -7612,7 +7612,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/welsh-cakes-recipe' },
       alternatives: [
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/olive-herb-welsh-cakes-recipe' },
-        { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/blog/2011/02/27/dydd-gwyl-dewi-hapus-mwynhewch-picau-ar-y-maen' },
+        { name: 'delicious. magazine', url: 'https://www.deliciousmagazine.co.uk/recipes/welsh-cakes/' },
       ],
     },
   },
@@ -7970,7 +7970,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/langos' },
       alternatives: [
         { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/fry-bread/' },
-        { name: 'BBC Good Food', url: 'https://www.bbcgoodfood.com/recipes/fry-bread' },
+        { name: 'Recipes From Europe', url: 'https://www.recipesfromeurope.com/langos/' },
       ],
     },
   },
@@ -8155,7 +8155,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/dutch-meatballs-bitterballen/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/boiled-meat-croquettes-bitterballen.html' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/ham-croquettes.html' },
+        { name: 'Food Network', url: 'https://www.foodnetwork.com/recipes/food-network-kitchen/dutch-bitterballen-21241778' },
       ],
     },
   },
@@ -8227,7 +8227,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/battenberg-cake-recipe/' },
       alternatives: [
         { name: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/recipes/almond-tea-cakes-recipe' },
-        { name: 'Taste of Home', url: 'https://www.tasteofhome.com/recipes/almond-tea-cakes/' },
+        { name: 'delicious. magazine', url: 'https://www.deliciousmagazine.co.uk/recipes/battenberg-cake/' },
       ],
     },
   },
@@ -8298,7 +8298,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Vitello-tonnato.html' },
       alternatives: [
         { name: 'Great British Chefs', url: 'https://www.greatbritishchefs.com/recipes/pork-tuna-sauce-recipe' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/tuna-sauce.html' },
+        { name: 'Saveur', url: 'https://www.saveur.com/article/recipes/classic-vitello-tonnato-veal-with-tuna-caper-sauce/' },
       ],
     },
   },
@@ -8334,8 +8334,8 @@ export const EUROPEAN: Dish[] = [
       safetyNote: 'Có rượu không nấu: không dành cho trẻ em, người có thai và người lái xe.',
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/zuppa-inglese-italian-trifle.html' },
       alternatives: [
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/trifle.html' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/Tiramisu.html' },
+        { name: 'Great Italian Chefs', url: 'https://www.greatitalianchefs.com/recipes/zuppa-inglese-recipe' },
+        { name: 'Williams Sonoma', url: 'https://www.williams-sonoma.com/recipe/zuppa-inglese.html' },
       ],
     },
   },
@@ -8573,7 +8573,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/galaktoboureko/' },
       alternatives: [
         { name: 'The Cooking Foodie', url: 'https://thecookingfoodie.com/recipe/portokalopita-greek-orange-cake/' },
-        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/bougatsa/' },
+        { name: 'Nigella Lawson', url: 'https://www.nigella.com/recipes/guests/galaktoboureko-custard-pie' },
       ],
     },
   },
@@ -8612,7 +8612,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/lamb-kleftiko-recipe-greek-lamb-cooked-in-parchment-paper/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/agnello-kleftiko.html' },
-        { name: 'My Greek Dish', url: 'https://www.mygreekdish.com/recipe/lamb-stifado-recipe-greek-lamb-stew/' },
+        { name: 'The Mediterranean Dish', url: 'https://www.themediterraneandish.com/kleftiko-greek-lamb-in-parchment/' },
       ],
     },
   },
@@ -9464,7 +9464,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/bacalhau-a-braz.html' },
       alternatives: [
         { name: 'The Modern Proper', url: 'https://themodernproper.com/cod-and-potatoes-in-rosemary-cream' },
-        { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/air-fryer-salt-cod.html' },
+        { name: 'Leite\'s Culinaria', url: 'https://leitesculinaria.com/7642/recipes-portuguese-eggs-salt-cod-potatoes-bacalhau-bras.html' },
       ],
     },
   },
@@ -9506,7 +9506,7 @@ export const EUROPEAN: Dish[] = [
       source: { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/schwabische-maultaschen-german-pork-and-spinach-dumplings/' },
       alternatives: [
         { name: 'GialloZafferano', url: 'https://www.giallozafferano.com/recipes/spinach-dumplings.html' },
-        { name: 'Tara\'s Multicultural Table', url: 'https://tarasmulticulturaltable.com/kartoffelknodel-german-potato-dumplings/' },
+        { name: 'The Daring Gourmet', url: 'https://www.daringgourmet.com/maultaschen/' },
       ],
     },
   },

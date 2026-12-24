@@ -1422,7 +1422,7 @@ export const VIET: Dish[] = [
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/vietnamese-yogurt-black-sticky-rice-pudding/' },
       alternatives: [
         { name: 'VnExpress', url: 'https://vnexpress.net/che-sua-chua-nep-cam-4311348.html' },
-        { name: 'Delightful Plate', url: 'https://delightfulplate.com/pressure-cooker-black-sticky-rice-pudding/' },
+        { name: 'VOH', url: 'https://voh.com.vn/nau-nuong/cach-lam-sua-chua-nep-cam-deo-deo-chua-ngot-ngon-tuyet-cu-meo-302282.html' },
       ],
     },
   },
@@ -3236,7 +3236,7 @@ export const VIET: Dish[] = [
       source: { name: 'Delightful Plate', url: 'https://delightfulplate.com/stir-fried-beef-with-bamboo-shoots/' },
       alternatives: [
         { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/braised-bamboo-shoots-with-mushrooms/' },
-        { name: 'Omnivore\'s Cookbook', url: 'https://omnivorescookbook.com/beef-and-celery-stir-fry/' },
+        { name: 'Bun Bo Bae', url: 'https://bunbobae.com/bamboo-shoots-and-beef-stir-fry-mang-xao-thit-bo/' },
       ],
     },
   },
